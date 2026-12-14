@@ -1,19 +1,19 @@
-ollama>=0.4.7
+ollama>=0.6.5
 pypdf>=4.3.1
-pydantic>=2.8.0
-pydantic-settings>=2.3.0
+pydantic>=2.14.4
+pydantic-settings>=2.16.4
 PyYAML>=6.0.2
 rich>=13.7.1
 python-docx>=1.1.0
 python-pptx>=0.6.23
 faster-whisper>=1.0.0
-typer>=0.12.3
+typer>=0.29.3
 watchdog>=4.0.2
-youtube-transcript-api>=0.6.2
+youtube-transcript-api>=1.2.6
 PyMuPDF>=1.24.0
 openpyxl>=3.1.0
 odfpy>=1.4.0
-striprtf>=0.0.26
+striprtf>=0.0.35
 xlrd>=2.0.0
 olefile>=0.47
 # V2-H local image generation (SDXL via Diffusers). NOTE: diffusion needs a
