@@ -1,0 +1,6 @@
+name: "PAM CodeQL config"
+
+# docs/pipeline.html is a generated Archify documentation artifact rather than
+# application code. Keep CodeQL focused on the shipped application and tooling.
+paths-ignore:
+  - docs/pipeline.html
