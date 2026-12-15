@@ -6171,7 +6171,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         for (var nodeIndex = 0; nodeIndex < snapshot.nodeIds.length; nodeIndex++) {
           var nodeId = snapshot.nodeIds[nodeIndex];
-          var depth = snapshot.depths[nodeId];
+          var depth = snapshot.depths['$' + nodeId];
           if (typeof nodeId !== 'string' || !nodeId || nodeIds[nodeId] ||
               !Number.isInteger(depth) || depth < 0 || depth > snapshot.maxDepth ||
               (nodeId === snapshot.origin.id ? depth !== 0 : depth < 1)) return false;
@@ -6190,7 +6190,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           if (!edge || typeof edge.key !== 'string' || !edge.key || edgeKeys[edge.key] ||
               !nodeIds[edge.from] || !nodeIds[edge.to] ||
               !Number.isInteger(edge.depth) || edge.depth < 1 || edge.depth > snapshot.maxDepth ||
-              edge.depth !== Math.max(snapshot.depths[edge.from], snapshot.depths[edge.to])) return false;
+              edge.depth !== Math.max(snapshot.depths['$' + edge.from], snapshot.depths['$' + edge.to])) return false;
           var matchedEdges = cloneEdges.filter(function (candidate) {
             return candidate.getAttribute('data-edge-key') === edge.key;
           });
@@ -7700,15 +7700,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         var depths = Object.create(null);
         var order = [];
         var queue = [originId];
-        depths[originId] = 0;
+        depths['$' + originId] = 0;
         for (var cursor = 0; cursor < queue.length; cursor += 1) {
           var current = queue[cursor];
           records.forEach(function (relationship) {
             var next = null;
             if (direction === 'downstream' && relationship.from === current) next = relationship.to;
             else if (direction === 'upstream' && relationship.to === current) next = relationship.from;
-            if (next == null || Object.prototype.hasOwnProperty.call(depths, next)) return;
-            depths[next] = depths[current] + 1;
+            if (next == null || Object.prototype.hasOwnProperty.call(depths, '$' + next)) return;
+            depths['$' + next] = depths['$' + current] + 1;
             queue.push(next);
           });
         }
@@ -7716,11 +7716,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         var edgeKeys = [];
         records.forEach(function (relationship) {
-          if (Object.prototype.hasOwnProperty.call(depths, relationship.from) &&
-              Object.prototype.hasOwnProperty.call(depths, relationship.to)) edgeKeys.push(relationship.key);
+          if (Object.prototype.hasOwnProperty.call(depths, '$' + relationship.from) &&
+              Object.prototype.hasOwnProperty.call(depths, '$' + relationship.to)) edgeKeys.push(relationship.key);
         });
         var maxDepth = order.reduce(function (maximum, id) {
-          return Math.max(maximum, depths[id]);
+          return Math.max(maximum, depths['$' + id]);
         }, 0);
         return {
           direction: direction,
@@ -7804,9 +7804,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         chip.setAttribute('data-reach-mode', direction);
         nodes().forEach(function (node) {
           var id = node.getAttribute('data-node-id');
-          if (!Object.prototype.hasOwnProperty.call(result.depths, id)) return;
+          if (!Object.prototype.hasOwnProperty.call(result.depths, '$' + id)) return;
           node.setAttribute('data-reach-match', '');
-          node.setAttribute('data-reach-depth', String(result.depths[id]));
+          node.setAttribute('data-reach-depth', String(result.depths['$' + id]));
           if (id === result.originId) node.setAttribute('data-reach-origin', '');
         });
         edges().forEach(function (edge) {
@@ -7817,8 +7817,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           );
           if (!edgeKeySet[key]) return;
           edge.setAttribute('data-reach-match', '');
-          var fromDepth = result.depths[edge.getAttribute('data-edge-from')];
-          var toDepth = result.depths[edge.getAttribute('data-edge-to')];
+          var fromDepth = result.depths['$' + edge.getAttribute('data-edge-from')];
+          var toDepth = result.depths['$' + edge.getAttribute('data-edge-to')];
           edge.setAttribute('data-reach-depth', String(Math.max(fromDepth || 0, toDepth || 0)));
         });
         resetReachabilityButtons();
@@ -7874,19 +7874,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         var measuredMaxDepth = 0;
 
         if (nodeIds.some(function (id) {
-          var depth = activeReachability.depths[id];
+          var depth = activeReachability.depths['$' + id];
           var matches = allNodes.filter(function (node) {
             return node.getAttribute('data-node-id') === id;
           });
-          if (typeof id !== 'string' || !id || seenNodeIds[id] || matches.length !== 1 ||
+          if (typeof id !== 'string' || !id || seenNodeIds['$' + id] || matches.length !== 1 ||
               !matches[0].hasAttribute('data-reach-match') ||
               !Number.isInteger(depth) || depth < 0 || depth > activeReachability.maxDepth ||
               (id === originId
                 ? (!matches[0].hasAttribute('data-reach-origin') || depth !== 0)
                 : depth < 1)) return true;
-          seenNodeIds[id] = true;
-          nodeIdSet[id] = true;
-          depths[id] = depth;
+          seenNodeIds['$' + id] = true;
+          nodeIdSet['$' + id] = true;
+          depths['$' + id] = depth;
           measuredMaxDepth = Math.max(measuredMaxDepth, depth);
           if (id === originId) originNode = matches[0];
           return false;
@@ -7895,7 +7895,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         var edgeRecords = [];
         if (edgeKeys.some(function (key) {
-          if (typeof key !== 'string' || !key || seenEdgeKeys[key]) return true;
+          if (typeof key !== 'string' || !key || seenEdgeKeys['$' + key]) return true;
           var fragments = allEdges.filter(function (edge) {
             return edge.getAttribute('data-edge-key') === key;
           });
@@ -7907,19 +7907,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           var to = first.getAttribute('data-edge-to');
           var id = first.getAttribute('data-edge-id') || '';
           var labelValue = first.getAttribute('data-edge-label') || '';
-          if (!nodeIdSet[from] || !nodeIdSet[to] || !fragments.every(function (fragment) {
+          if (!nodeIdSet['$' + from] || !nodeIdSet['$' + to] || !fragments.every(function (fragment) {
             return fragment.getAttribute('data-edge-from') === from &&
               fragment.getAttribute('data-edge-to') === to &&
               (fragment.getAttribute('data-edge-id') || '') === id;
           })) return true;
-          seenEdgeKeys[key] = true;
+          seenEdgeKeys['$' + key] = true;
           edgeRecords.push({
             key: key,
             id: id,
             from: from,
             to: to,
             label: labelValue,
-            depth: Math.max(depths[from], depths[to])
+            depth: Math.max(depths['$' + from], depths['$' + to])
           });
           return false;
         })) return null;
@@ -7928,8 +7928,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         if (allEdges.some(function (edge) {
           if (!edge.hasAttribute('data-reach-match')) return false;
           var key = edge.getAttribute('data-edge-key');
-          if (!key || !seenEdgeKeys[key]) return true;
-          liveEdgeKeys[key] = true;
+          if (!key || !seenEdgeKeys['$' + key]) return true;
+          liveEdgeKeys['$' + key] = true;
           return false;
         }) || Object.keys(liveEdgeKeys).length !== edgeKeys.length) return null;
 
@@ -8807,23 +8807,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         var related = Object.create(null);
         var seenEdges = {};
         var matchedEdges = 0;
-        normalized.forEach(function (id) { selected[id] = true; related[id] = true; });
+        normalized.forEach(function (id) { selected['$' + id] = true; related['$' + id] = true; });
         var selectionMode = options.mode === 'selection' || normalized.length > 1;
 
         edges().forEach(function (edge) {
           var from = edge.getAttribute('data-edge-from');
           var to = edge.getAttribute('data-edge-to');
-          var match = selectionMode ? selected[from] && selected[to] : selected[from] || selected[to];
+          var match = selectionMode ? selected['$' + from] && selected['$' + to] : selected['$' + from] || selected['$' + to];
           if (!match) return;
           edge.setAttribute('data-focus-match', '');
-          if (!selectionMode) { related[from] = true; related[to] = true; }
+          if (!selectionMode) { related['$' + from] = true; related['$' + to] = true; }
           var edgeKey = edge.getAttribute('data-edge-key') || (from + '\u0000' + to + '\u0000' + (edge.getAttribute('data-edge-label') || ''));
           if (!seenEdges[edgeKey]) { seenEdges[edgeKey] = true; matchedEdges += 1; }
         });
         nodeList.forEach(function (node) {
           var nodeId = node.getAttribute('data-node-id');
-          if (related[nodeId]) node.setAttribute('data-focus-match', '');
-          if (selected[nodeId]) {
+          if (related['$' + nodeId]) node.setAttribute('data-focus-match', '');
+          if (selected['$' + nodeId]) {
             node.setAttribute('data-focus-selected', '');
             node.setAttribute('aria-pressed', 'true');
           }
@@ -11824,12 +11824,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       function semanticIds(ids, includeNeighbors) {
         var seeds = Object.create(null);
         var wanted = Object.create(null);
-        (ids || []).forEach(function (id) { seeds[id] = true; wanted[id] = true; });
+        (ids || []).forEach(function (id) { seeds['$' + id] = true; wanted['$' + id] = true; });
         if (includeNeighbors) {
           Array.prototype.forEach.call(svg.querySelectorAll('[data-edge-from][data-edge-to]'), function (edge) {
             var from = edge.getAttribute('data-edge-from');
             var to = edge.getAttribute('data-edge-to');
-            if (seeds[from] || seeds[to]) { wanted[from] = true; wanted[to] = true; }
+            if (seeds['$' + from] || seeds['$' + to]) { wanted['$' + from] = true; wanted['$' + to] = true; }
           });
         }
         return wanted;
@@ -11837,7 +11837,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       function boxesFor(ids, includeNeighbors) {
         var wanted = semanticIds(ids, includeNeighbors);
         return Array.prototype.slice.call(svg.querySelectorAll('[data-node-id]'))
-          .filter(function (node) { return wanted[node.getAttribute('data-node-id')]; })
+          .filter(function (node) { return wanted['$' + node.getAttribute('data-node-id')]; })
           .map(function (node) {
             try { return node.getBBox(); } catch (_) { return null; }
           })
@@ -12907,8 +12907,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           button.type = 'button';
           button.className = 'node-finder-result';
           button.setAttribute('data-node-id', item.id);
-          var badge = context.badges && context.badges[item.id]
-            ? context.badges[item.id]
+          var badge = context.badges && context.badges['$' + item.id]
+            ? context.badges['$' + item.id]
             : context.kind === 'focus'
               ? viewerCount('viewer.finder.link', item.links)
               : String(item.links);
@@ -13085,14 +13085,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         if (mode !== 'result' || activeNodeIds.length < 2 || activeEdges.length !== activeNodeIds.length - 1) return null;
         var allNodes = nodes();
         var byId = nodesById();
-        var seenNodeIds = Object.create(null);
+        var seenNodeIds = new Set();
         var seenEdgeKeys = Object.create(null);
         if (startId !== activeNodeIds[0] || endId !== activeNodeIds[activeNodeIds.length - 1] ||
             activeNodeIds.some(function (id) {
-              if (seenNodeIds[id] || allNodes.filter(function (node) {
+              if (seenNodeIds.has(id) || allNodes.filter(function (node) {
                 return node.getAttribute('data-node-id') === id;
               }).length !== 1) return true;
-              seenNodeIds[id] = true;
+              seenNodeIds.add(id);
               return !byId[id];
             }) ||
             activeEdges.some(function (edge, index) {
@@ -13303,14 +13303,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       function reachableFrom(source) {
         var outgoing = outgoingByNode();
-        var reached = Object.create(null);
+        var reached = new Map();
         var queue = [source];
-        reached[source] = true;
+        reached.set(source, true);
         for (var cursor = 0; cursor < queue.length; cursor += 1) {
           var links = outgoing[queue[cursor]] || [];
           links.forEach(function (link) {
-            if (reached[link.to]) return;
-            reached[link.to] = true;
+            if (reached.has(link.to)) return;
+            reached.set(link.to, true);
             queue.push(link.to);
           });
         }
@@ -13318,14 +13318,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       function hopDistancesFrom(source) {
         var outgoing = outgoingByNode();
-        var distances = Object.create(null);
+        var distances = new Map();
         var queue = [source];
-        distances[source] = 0;
+        distances.set(source, 0);
         for (var cursor = 0; cursor < queue.length; cursor += 1) {
           var links = outgoing[queue[cursor]] || [];
           links.forEach(function (link) {
-            if (Object.prototype.hasOwnProperty.call(distances, link.to)) return;
-            distances[link.to] = distances[queue[cursor]] + 1;
+            if (distances.has(link.to)) return;
+            distances.set(link.to, distances.get(queue[cursor]) + 1);
             queue.push(link.to);
           });
         }
@@ -13334,24 +13334,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       function shortestDirectedPath(source, target) {
         if (source === target) return null;
         var outgoing = outgoingByNode();
-        var previous = Object.create(null);
+        var previous = new Map();
         var queue = [source];
-        previous[source] = null;
-        for (var cursor = 0; cursor < queue.length && !Object.prototype.hasOwnProperty.call(previous, target); cursor += 1) {
+        previous.set(source, null);
+        for (var cursor = 0; cursor < queue.length && !previous.has(target); cursor += 1) {
           var links = outgoing[queue[cursor]] || [];
           links.some(function (link) {
-            if (Object.prototype.hasOwnProperty.call(previous, link.to)) return false;
-            previous[link.to] = { from: queue[cursor], edge: link.edge };
+            if (previous.has(link.to)) return false;
+            previous.set(link.to, { from: queue[cursor], edge: link.edge });
             queue.push(link.to);
             return link.to === target;
           });
         }
-        if (!Object.prototype.hasOwnProperty.call(previous, target)) return null;
+        if (!previous.has(target)) return null;
         var nodeIds = [target];
         var routeEdges = [];
         var current = target;
         while (current !== source) {
-          var step = previous[current];
+          var step = previous.get(current);
           if (!step) return null;
           routeEdges.unshift(step.edge);
           nodeIds.unshift(step.from);
@@ -13724,14 +13724,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         var reached = reachableFrom(id);
         byId[id].setAttribute('data-route-start', '');
         byId[id].setAttribute('data-route-match', '');
-        Object.keys(reached).forEach(function (candidateId) {
+        reached.forEach(function (_reached, candidateId) {
           if (candidateId !== id && byId[candidateId]) byId[candidateId].setAttribute('data-route-candidate', '');
         });
         svg.setAttribute('data-route-picking', 'target');
         panel.setAttribute('data-state', 'target');
         title.textContent = viewerText('viewer.route.destination', { label: nodeLabel(byId[id], id) });
         renderPath([id]);
-        var count = Math.max(0, Object.keys(reached).length - 1);
+        var count = Math.max(0, reached.size - 1);
         status.textContent = count
           ? viewerCount('viewer.route.destination.count', count)
           : viewerText('viewer.route.noOutgoing');
@@ -13865,7 +13865,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             return outgoing[id] && outgoing[id].length;
           });
           var sourceBadges = Object.create(null);
-          sourceIds.forEach(function (id) { sourceBadges[id] = viewerText('viewer.route.finder.source.badge'); });
+          sourceIds.forEach(function (id) { sourceBadges['$' + id] = viewerText('viewer.route.finder.source.badge'); });
           return {
             kind: 'route-source',
             title: viewerText('viewer.route.finder.source.title'),
@@ -13879,10 +13879,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
         if (mode === 'target' && startId && byId[startId]) {
           var distances = hopDistancesFrom(startId);
-          var targetIds = Object.keys(distances).filter(function (id) { return id !== startId && byId[id]; });
+          var targetIds = Array.from(distances.keys()).filter(function (id) { return id !== startId && byId[id]; });
           var targetBadges = Object.create(null);
           targetIds.forEach(function (id) {
-            targetBadges[id] = viewerCount('viewer.route.hop', distances[id]);
+            targetBadges['$' + id] = viewerCount('viewer.route.hop', distances.get(id));
           });
           return {
             kind: 'route-target',
@@ -14444,9 +14444,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         var chosen = {};
-        selectedKinds.forEach(function (kind) { chosen[kind] = true; });
+        selectedKinds.forEach(function (kind) { chosen['$' + kind] = true; });
         Object.keys(byId).forEach(function (id) {
-          if (!chosen[nodeKind[id]]) return;
+          if (!chosen['$' + nodeKind[id]]) return;
           byId[id].setAttribute('data-lens-match', '');
           byId[id].setAttribute('data-lens-selected', '');
         });
@@ -14481,7 +14481,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             [edge.from, edge.to].forEach(function (id) {
               if (!byId[id]) return;
               byId[id].setAttribute('data-lens-match', '');
-              if (!chosen[nodeKind[id]]) byId[id].setAttribute('data-lens-peer', '');
+              if (!chosen['$' + nodeKind[id]]) byId[id].setAttribute('data-lens-peer', '');
             });
           }
         });
