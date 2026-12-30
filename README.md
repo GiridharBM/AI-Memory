@@ -12,6 +12,17 @@
 
 ---
 
+## Demo
+
+[![PAM answering a question from four garden notes and citing its source](docs/media/demo.gif)](https://portfolio-nine-sepia-69.vercel.app/work/pam-personal-ai-memory)
+
+PAM answers a question from four garden notes using a model on the laptop, cites its source, and shows the passage it used.
+
+*The notes are fictional. The answer took about 9 seconds, and part of that wait is cut.*
+
+[Watch the full-quality video and read the case study](https://portfolio-nine-sepia-69.vercel.app/work/pam-personal-ai-memory)
+
+
 ## Current Release
 
 **PAM V2.1.0** (released — tag `v2.1.0`) builds on the V2.0 generation
