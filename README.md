@@ -14,14 +14,40 @@
 
 ## Demo
 
-[![PAM answering a question from four garden notes and citing its source](docs/media/demo.gif)](https://portfolio-nine-sepia-69.vercel.app/work/pam-personal-ai-memory)
+https://github.com/user-attachments/assets/dc9e2820-9e29-46c9-b9c7-9623c8befbac
 
 PAM answers a question from four garden notes using a model on the laptop, cites its source, and shows the passage it used.
 
 *The notes are fictional. The answer took about 9 seconds, and part of that wait is cut.*
 
-[Watch the full-quality video and read the case study](https://portfolio-nine-sepia-69.vercel.app/work/pam-personal-ai-memory)
+[Read the case study](https://portfolio-nine-sepia-69.vercel.app/work/pam-personal-ai-memory)
 
+## How to use it
+
+You need [Ollama](https://ollama.com) running, and the project installed as shown in [Local Setup](#local-setup).
+
+1. Download the two local models:
+
+   ```bash
+   ollama pull qwen3:8b
+   ollama pull nomic-embed-text
+   ```
+
+2. Install the web app parts, build the interface and start it:
+
+   ```bash
+   pip install -e ".[intelligence,gui]"
+   cd frontend
+   npm install
+   npm run build
+   cd ..
+   pam-gui
+   ```
+
+3. Open `http://127.0.0.1:8000`.
+4. Go to **Ingest** and drop in your files.
+5. Go to **Ask PAM**, type a question and click **Ask**.
+6. Read the answer, then open its source to see the exact passage it came from. If your files don't contain enough evidence, PAM is designed to say so instead of guessing.
 
 ## Current Release
 
