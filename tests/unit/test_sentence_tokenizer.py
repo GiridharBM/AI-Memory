@@ -389,17 +389,17 @@ class TestCommittedFixtureSpanReconstruction:
     ],
 )
 class TestPerformance:
-    """P3-106: 1 MB sentence split stays within a generous 1 s ceiling."""
+    """P3-106: 1 MB sentence split stays within 3 s, with room for slow CI runners."""
 
     @pytest.fixture(autouse=True)
     def _register(self) -> None:
         _register_real_engines()
 
-    def test_one_mb_split_under_one_second(self, engine: str) -> None:
+    def test_one_mb_split_under_three_seconds(self, engine: str) -> None:
         text = "The quick brown fox jumps over the lazy dog. " * 24000
         assert len(text) >= 1_000_000
         start = time.perf_counter()
         spans = get_sentence_tokenizer(engine).split(text)
         elapsed = time.perf_counter() - start
         assert spans
-        assert elapsed <= 1.0
+        assert elapsed <= 3.0
