@@ -14,11 +14,11 @@
 
 ## Demo
 
-https://github.com/user-attachments/assets/dc9e2820-9e29-46c9-b9c7-9623c8befbac
+https://github.com/user-attachments/assets/307948e1-76ef-4140-8311-2b71e279fb1b
 
 PAM answers a question from four garden notes using a model on the laptop, cites its source, and shows the passage it used.
 
-*The notes are fictional. The answer took about 9 seconds, and part of that wait is cut.*
+*The notes are fictional. The answer took about 35 seconds, and most of that wait is cut.*
 
 [Read the case study](https://portfolio-nine-sepia-69.vercel.app/work/pam-personal-ai-memory)
 
