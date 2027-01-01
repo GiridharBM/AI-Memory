@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { sourceName } from '../../lib/source'
 
 /**
  * Interactive spatial canvas over PAM's knowledge graph.
@@ -500,13 +501,13 @@ export function KnowledgeCanvas({
                 transform={`translate(${point.x},${point.y})`}
                 tabIndex={0}
                 role="button"
-                aria-label={`${node.label}, ${node.node_type}${node.source ? `, from ${node.source}` : ''}`}
+                aria-label={`${node.label}, ${node.node_type}${node.source ? `, from ${sourceName(node.source)}` : ''}`}
                 onPointerDown={(event) => beginNodeDrag(event, node.id)}
                 onClick={(event) => onNodeClick(event, node.id)}
                 onKeyDown={(event) => onNodeKeyDown(event, node.id)}
                 style={{ cursor: 'grab' }}
               >
-                <title>{`${node.label} · ${node.node_type}${node.source ? ` · ${node.source}` : ''}`}</title>
+                <title>{`${node.label} · ${node.node_type}${node.source ? ` · ${sourceName(node.source)}` : ''}`}</title>
                 {highlighted ? (
                   <rect x={-NODE_W / 2 - 5} y={-NODE_H / 2 - 5} width={NODE_W + 10} height={NODE_H + 10} rx={14} fill="none" stroke="var(--color-accent)" strokeWidth={1.5} opacity={0.7} />
                 ) : null}
@@ -541,7 +542,7 @@ export function KnowledgeCanvas({
         </g>
       </svg>
       {nodes.length > MAX_RENDER_NODES ? (
-        <p className="absolute top-3 left-3 rounded-md border border-border bg-surface px-3 py-1.5 font-mono text-[11px] text-text-muted">
+        <p className="absolute top-3 left-3 rounded-md border border-border bg-surface px-3 py-1.5 font-mono text-xs text-text-muted">
           Showing {MAX_RENDER_NODES} of {nodes.length} nodes — search or expand to explore more.
         </p>
       ) : null}

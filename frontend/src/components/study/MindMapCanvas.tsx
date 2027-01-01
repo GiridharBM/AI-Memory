@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { sourceName } from '../../lib/source'
 
 /**
  * Spatial mind-map rendering for generated AI Mind Map artifacts.
@@ -130,7 +131,7 @@ function layoutTree(
 }
 
 const controlClass =
-  'min-h-[44px] min-w-[44px] rounded-md border border-border bg-surface px-3.5 py-2 text-[13px] font-medium text-text transition-colors hover:border-accent hover:text-accent-soft'
+  'min-h-[44px] min-w-[44px] rounded-md border border-border bg-surface px-3.5 py-2 text-sm font-medium text-text transition-colors hover:border-accent hover:text-accent-soft'
 
 export function MindMapCanvas({
   title,
@@ -382,7 +383,7 @@ export function MindMapCanvas({
 
   if (deduped.length === 0) {
     return (
-      <p className="text-[13px] text-text-muted">
+      <p className="text-sm text-text-muted">
         0 nodes · {edges.length} edges
       </p>
     )
@@ -545,23 +546,23 @@ export function MindMapCanvas({
       </div>
       {selected !== null ? (
         <div className="mt-3 rounded-md border border-border bg-surface px-4 py-3">
-          <p className="font-display text-[17px] leading-snug text-text">{selected.label}</p>
-          <p className="mt-0.5 font-mono text-[11px] text-text-muted">
+          <p className="font-display text-xl leading-snug text-text">{selected.label}</p>
+          <p className="mt-0.5 font-mono text-xs text-text-muted">
             {selected.node_type || 'concept'}
-            {selected.source ? ` · ${selected.source}` : null}
+            {selected.source ? ` · ${sourceName(selected.source)}` : null}
           </p>
           {selected.description ? (
-            <p className="mt-1.5 text-[13px] leading-relaxed text-text-muted">{selected.description}</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-text-muted">{selected.description}</p>
           ) : null}
           {selected.key_points && selected.key_points.length > 0 ? (
-            <ul className="mt-1.5 list-disc space-y-0.5 pl-5 text-[13px] text-text-muted">
+            <ul className="mt-1.5 list-disc space-y-0.5 pl-5 text-sm text-text-muted">
               {selected.key_points.map((point, i) => (
                 <li key={`${selected.id}-point-${i}`}>{point}</li>
               ))}
             </ul>
           ) : null}
           {selectedRelations.length > 0 ? (
-            <p className="mt-1.5 font-mono text-[11px] text-text-faint">
+            <p className="mt-1.5 font-mono text-xs text-text-faint">
               {selectedRelations
                 .map((edge) =>
                   edge.source_id === selected.id

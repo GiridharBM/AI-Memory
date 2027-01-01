@@ -18,7 +18,7 @@ import { Activity, Configuration, Evaluation, Retrieval } from './pages/Intellig
 import { Diagnostics, Storage } from './pages/System'
 
 const TITLES: Record<string, string> = {
-  dashboard: 'Dashboard',
+  dashboard: 'Shelf',
   ask: 'Ask PAM',
   search: 'Search',
   conversations: 'Conversations',
@@ -89,7 +89,7 @@ export default function App() {
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar onOpenNav={() => setNavOpen(true)} />
         <main id="main" tabIndex={-1} className="min-w-0 flex-1 overflow-y-auto">
-          <div className="mx-auto max-w-6xl px-5 py-6 sm:px-6 lg:px-8 lg:py-8">
+          <div className="mx-auto max-w-6xl px-4 pt-1 pb-10 sm:px-6">
             <Page section={section} />
           </div>
         </main>

@@ -20,7 +20,7 @@ function useReducedMotion(): boolean {
 const SWIPE_THRESHOLD = 80
 
 const controlClass =
-  'min-h-[44px] rounded-md border border-border-strong bg-elevated px-4 py-2 text-[13px] font-medium text-text transition-colors hover:border-accent hover:text-accent-soft disabled:opacity-40'
+  'min-h-[44px] rounded-md border border-border-strong bg-elevated px-4 py-2 text-sm font-medium text-text transition-colors hover:border-accent hover:text-accent-soft disabled:opacity-40'
 
 export function FlashcardDeck({ cards }: { cards: StudyCard[] }) {
   const [index, setIndex] = useState(0)
@@ -106,7 +106,7 @@ export function FlashcardDeck({ cards }: { cards: StudyCard[] }) {
   if (done) {
     return (
       <div className="mx-auto w-full max-w-[700px] text-center">
-        <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-text-faint">
+        <p className="text-xs text-text-faint">
           Complete
         </p>
         <p className="mt-2 font-display text-[22px] text-text">
@@ -126,7 +126,7 @@ export function FlashcardDeck({ cards }: { cards: StudyCard[] }) {
 
   return (
     <div className="mx-auto w-full max-w-[700px]">
-      <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-text-faint">
+      <p className="text-xs text-text-faint">
         Card {index + 1} of {total}
       </p>
       <div
@@ -151,7 +151,7 @@ export function FlashcardDeck({ cards }: { cards: StudyCard[] }) {
             className="absolute inset-0 rounded-card border border-border bg-surface px-6 py-8"
             style={{ opacity: behindOpacity, transform: 'scale(0.97)' }}
           >
-            <p className="font-display text-[19px] leading-snug text-text">
+            <p className="font-display text-xl leading-snug text-text">
               {behind.question}
             </p>
           </div>
@@ -182,13 +182,13 @@ export function FlashcardDeck({ cards }: { cards: StudyCard[] }) {
               transform: flipped && !reducedMotion ? 'rotateY(180deg)' : 'none',
             }}
           >
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-text-faint">
+            <p className="text-xs text-text-faint">
               Question
             </p>
             <p className="mt-3 font-display text-[22px] leading-snug text-text">
               {card.question}
             </p>
-            <p className="mt-6 text-[13px] text-text-faint">Click to reveal answer</p>
+            <p className="mt-6 text-sm text-text-faint">Click to reveal answer</p>
           </div>
           <div
             className="absolute inset-0 rounded-card bg-elevated px-6 py-8"
@@ -200,10 +200,10 @@ export function FlashcardDeck({ cards }: { cards: StudyCard[] }) {
               transform: flipped && !reducedMotion ? 'none' : 'rotateY(180deg)',
             }}
           >
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-text-faint">
+            <p className="text-xs text-text-faint">
               Answer
             </p>
-            <p className="mt-3 text-[15px] leading-relaxed whitespace-pre-wrap text-text">
+            <p className="mt-3 text-sm leading-relaxed whitespace-pre-wrap text-text">
               {card.answer}
             </p>
           </div>
@@ -219,7 +219,7 @@ export function FlashcardDeck({ cards }: { cards: StudyCard[] }) {
         >
           ← Previous
         </button>
-        <span className="font-mono text-[12px] text-text-muted">
+        <span className="font-mono text-xs text-text-muted">
           {index + 1} / {total}
         </span>
         <button type="button" onClick={next} className={controlClass}>
@@ -230,7 +230,7 @@ export function FlashcardDeck({ cards }: { cards: StudyCard[] }) {
         <button
           type="button"
           onClick={flip}
-          className="min-h-[44px] px-4 py-2 text-[13px] text-text-muted underline-offset-4 transition-colors hover:text-text hover:underline"
+          className="min-h-[44px] px-4 py-2 text-sm text-text-muted underline-offset-4 transition-colors hover:text-text hover:underline"
         >
           Flip card
         </button>

@@ -1,51 +1,55 @@
 @import 'tailwindcss';
 
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('./fonts/instrument-sans-latin-standard-normal.woff2') format('woff2');
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+
 /*
- * PAM GUI design tokens — "Neutral Elegance" direction.
- *
- * A premium, calm, personal knowledge application: alabaster pages, charcoal
- * ink, sage accents that guide the eye without dominating. Surfaces step
- * lighter than the page; status colors stay restrained and compatible.
- * Token NAMES are stable so every page inherits the direction without
- * structural edits. `on-accent` is the single dark-on-sage text color that
- * keeps solid primary actions readable.
- *
- * Type stays local-first like the data: the display face is the platform
- * serif stack (Georgia/Palatino), never a font CDN. One serif voice for
- * headlines and figures, system sans for interface text, mono for
- * identifiers — two families with clearly distinct roles, per face.
+ * PAM is a reading room: your notes are the books on the shelf. Daylight comes
+ * through the window in the light theme; the lamp is on in the dark one.
+ * Ink blue is the room, book red is the one action color.
+ * Headlines use the platform serif; fonts are local files, never a CDN.
  */
 @theme {
-  --color-bg: #f7f2eb;
-  --color-surface: #fdfbf4;
-  --color-elevated: #fffdf8;
-  --color-border: #e3daca;
-  --color-border-strong: #c8bc9c;
+  --color-bg: #e8ecf3;
+  --color-surface: #fbfcfe;
+  --color-elevated: #eef1f7;
+  --color-border: #d0d7e4;
+  --color-border-strong: #8391aa;
 
-  --color-accent: #8b9a6e;
-  --color-accent-soft: #5f6e46;
-  --color-accent-dim: #e6e9d5;
-  --color-on-accent: #1e1e1f;
+  --color-accent: #a63a2b;
+  --color-accent-soft: #8c2d20;
+  --color-accent-dim: #f5dfda;
+  --color-on-accent: #ffffff;
 
-  --color-success: #3e7a45;
-  --color-success-dim: #dce7d7;
-  --color-warning: #8a5a00;
-  --color-warning-dim: #f1e4c3;
-  --color-danger: #b3261e;
-  --color-danger-dim: #f4d9d3;
+  --color-success: #21693d;
+  --color-success-dim: #d8ecdf;
+  --color-warning: #7d5200;
+  --color-warning-dim: #f6e7c4;
+  --color-danger: #a8231a;
+  --color-danger-dim: #f8dcd8;
 
-  --color-text: #1e1e1f;
-  --color-text-muted: #5d5a50;
-  --color-text-faint: #8d8776;
+  --color-text: #16213a;
+  --color-text-muted: #47546d;
+  --color-text-faint: #56637b;
 
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
-    Roboto, 'Helvetica Neue', sans-serif;
-  --font-display: Georgia, 'Palatino Linotype', 'Book Antiqua',
-    'Times New Roman', serif;
-  --font-mono: ui-monospace, 'JetBrains Mono', 'Cascadia Code', 'SF Mono',
-    Menlo, Consolas, monospace;
+  --color-room: #bcd0ea;
+  --color-on-room: #16213a;
 
-  --radius-card: 0.625rem;
+  --font-sans: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-display: Georgia, 'Palatino Linotype', 'Times New Roman', serif;
+  --font-mono: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.5;
+
+  --radius-card: 1rem;
 
   --animate-fade-in: fade-in 160ms ease-out;
   --animate-rise: rise 200ms ease-out;
@@ -73,7 +77,7 @@
 
 @layer base {
   html {
-    color-scheme: light;
+    color-scheme: light dark;
   }
 
   body {
@@ -86,9 +90,8 @@
 
   /* Visible focus everywhere, and never removed. */
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 3px solid var(--color-text);
     outline-offset: 2px;
-    border-radius: 3px;
   }
 
   ::selection {
@@ -114,7 +117,7 @@
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background-color: #a39a80;
+    background-color: var(--color-text-muted);
   }
 }
 
@@ -131,4 +134,62 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+.room { position: relative; display: grid; gap: 1.5rem; align-items: center; overflow: hidden; margin-bottom: 1.5rem; padding: clamp(1.5rem, 4vw, 2.75rem); border-radius: 1.5rem; background: var(--color-room); color: var(--color-on-room); }
+.room h1 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em; line-height: 1; text-wrap: balance; }
+.room-large { grid-template-columns: minmax(0, 1fr); padding-block: clamp(2rem, 4vw, 3rem) 0; align-items: end; }
+.room-large > div { align-self: center; padding-bottom: clamp(2rem, 4vw, 3rem); }
+.room-large h1 { font-size: clamp(2.5rem, 5.4vw, 4.25rem); }
+.room-small h1 { font-size: clamp(2rem, 4vw, 2.75rem); }
+.room-small { grid-template-columns: minmax(0, 1fr) auto; }
+.room :focus-visible { outline-color: var(--color-on-room); }
+.shelf { display: none; width: 100%; height: auto; }
+@media (min-width: 1100px) {
+  .room-large { grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); padding-right: 1.5rem; }
+  .shelf { display: block; }
+}
+@media (max-width: 40rem) { .room-small { grid-template-columns: minmax(0, 1fr); } }
+
+.window { fill: #eaf4ff; }
+.window-light { fill: #ffd76b; }
+.window-bars { fill: none; stroke: #7f95b5; stroke-width: 7; }
+.case { fill: #8b5a3c; }
+.plank { fill: #6b4029; }
+.b1 { fill: #a63a2b; } .b2 { fill: #24406f; } .b3 { fill: #2f6b55; } .b4 { fill: #d8a437; } .b5 { fill: #e9e2d2; }
+.book-band { fill: none; stroke: rgb(0 0 0 / 0.22); stroke-width: 4; }
+.lamp-stem { fill: none; stroke: #3a2417; stroke-width: 8; }
+.lamp-shade { fill: #24406f; }
+.lamp-glow { fill: #ffdf8a; opacity: 0; }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0f1628;
+    --color-surface: #182137;
+    --color-elevated: #212c46;
+    --color-border: #2e3b58;
+    --color-border-strong: #7385a8;
+    --color-accent: #ffc766;
+    --color-accent-soft: #ffd78f;
+    --color-accent-dim: #3a3222;
+    --color-on-accent: #271a02;
+    --color-success: #7adba2;
+    --color-success-dim: #173a2a;
+    --color-warning: #f3c667;
+    --color-warning-dim: #3a2d12;
+    --color-danger: #ff9f94;
+    --color-danger-dim: #452220;
+    --color-text: #eef2fa;
+    --color-text-muted: #b7c2d7;
+    --color-text-faint: #a3b0c8;
+    --color-room: #1b2947;
+    --color-on-room: #fff3da;
+  }
+  .window { fill: #0e1a38; }
+  .window-light { fill: #f2ecd4; }
+  .window-bars { stroke: #3b4f7a; }
+  .case { fill: #4a2f22; }
+  .plank { fill: #34200f; }
+  .lamp-shade { fill: #ffc766; }
+  .lamp-glow { opacity: 0.4; }
 }

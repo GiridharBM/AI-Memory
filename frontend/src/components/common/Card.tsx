@@ -14,7 +14,7 @@ export function Card({
 }) {
   return (
     <Tag
-      className={`rounded-card border border-border bg-surface transition-colors duration-150 ${className}`}
+      className={`rounded-card bg-surface transition-colors duration-150 ${className}`}
     >
       {children}
     </Tag>
@@ -31,12 +31,12 @@ export function CardHeader({
   action?: ReactNode
 }) {
   return (
-    <header className="flex items-start justify-between gap-4 border-b border-border px-5 py-4">
+    <header className="flex items-start justify-between gap-4 px-5 pt-5 pb-3">
       <div>
-        <h2 className="font-display text-[17px] font-medium tracking-tight text-text">
+        <h2 className="font-display text-xl font-bold tracking-tight text-text">
           {title}
         </h2>
-        {subtitle ? <p className="mt-1 text-[13px] text-text-faint">{subtitle}</p> : null}
+        {subtitle ? <p className="mt-1 text-sm text-text-faint">{subtitle}</p> : null}
       </div>
       {action}
     </header>
@@ -73,17 +73,16 @@ export function StatusBadge({
   size?: 'sm' | 'md'
 }) {
   const text = label ?? STATUS_WORDS[status]
-  const dotSize = size === 'sm' ? 'size-1.5' : 'size-2'
   const glyph = status === 'ready' ? '●' : status === 'unavailable' ? '▲' : '○'
 
   return (
     <span
       role="status"
       className={`inline-flex items-center gap-1.5 whitespace-nowrap ${
-        size === 'sm' ? 'text-[11px]' : 'text-xs'
+        size === 'sm' ? 'text-xs' : 'text-xs'
       } font-medium ${STATUS_STYLES[status]}`}
     >
-      <span aria-hidden="true" className={dotSize}>
+      <span aria-hidden="true" className="text-[0.625rem] leading-none">
         {glyph}
       </span>
       {text}
@@ -128,7 +127,7 @@ export function EmptyState({
   return (
     <div className="flex flex-col items-start gap-2 px-5 py-10">
       <p className="text-sm font-medium text-text">{title}</p>
-      {hint ? <p className="max-w-prose text-[13px] text-text-muted">{hint}</p> : null}
+      {hint ? <p className="max-w-prose text-sm text-text-muted">{hint}</p> : null}
       {action}
     </div>
   )

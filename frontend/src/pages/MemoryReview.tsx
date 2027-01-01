@@ -9,6 +9,7 @@ import {
   StatusBadge,
 } from '../components/common/Card'
 import { ApiError, api } from '../lib/api'
+import { sourceName } from '../lib/source'
 import { useApi } from '../lib/hooks'
 import type {
   MemoryCandidate,
@@ -43,7 +44,7 @@ export function MemoryReview() {
             type="button"
             onClick={() => setTab(value)}
             aria-pressed={tab === value}
-            className={`rounded-md border px-3.5 py-2 text-[13px] font-medium transition-colors ${
+            className={`rounded-md border px-3.5 py-2 text-sm font-medium transition-colors ${
               tab === value
                 ? 'border-accent bg-accent-dim text-accent-soft'
                 : 'border-border text-text-muted hover:border-accent/50 hover:text-text'
@@ -78,7 +79,7 @@ function ReviewQueue() {
             aria-label="Filter by status"
             value={filter}
             onChange={(event) => setFilter(event.target.value as StatusFilter)}
-            className="rounded-md border border-border bg-bg px-2.5 py-1.5 text-[13px] text-text focus:border-accent focus:outline-none"
+            className="rounded-md border border-border bg-bg px-2.5 py-1.5 text-sm text-text focus:border-accent focus:outline-none"
           >
             {STATUS_FILTERS.map((option) => (
               <option key={option} value={option}>
@@ -160,10 +161,10 @@ function CandidateCard({
           label={item.status}
           size="sm"
         />
-        <span className="font-mono text-[11px] text-text-muted">
+        <span className="font-mono text-xs text-text-muted">
           {item.category}
         </span>
-        <span className="font-mono text-[11px] text-text-faint">
+        <span className="text-xs text-text-faint">
           confidence {item.confidence.toFixed(2)}
         </span>
       </div>
@@ -175,27 +176,27 @@ function CandidateCard({
           rows={3}
           maxLength={2000}
           aria-label="Edit candidate text"
-          className="mt-2.5 w-full rounded-md border border-border bg-bg px-3 py-2 text-[13px] text-text focus:border-accent focus:outline-none"
+          className="mt-2.5 w-full rounded-md border border-border bg-bg px-3 py-2 text-sm text-text focus:border-accent focus:outline-none"
         />
       ) : (
-        <p className="mt-1.5 font-display text-[17px] leading-snug text-text">
+        <p className="mt-1.5 font-display text-xl leading-snug text-text">
           {item.edited_text ?? item.text}
         </p>
       )}
       {item.edited_text && !editing ? (
-        <p className="mt-1 font-mono text-[11px] text-text-faint">
+        <p className="mt-1 text-xs text-text-faint">
           Edited before approval. Original: {item.text}
         </p>
       ) : null}
 
       <div className="mt-2.5 rounded-md bg-elevated/40 px-3 py-2.5">
-        <p className="text-[12px] font-medium text-text-muted">
+        <p className="text-xs font-medium text-text-muted">
           Why this memory · user message {item.seq}
         </p>
-        <p className="mt-1 font-display text-[15px] leading-snug text-text italic">
+        <p className="mt-1 font-display text-sm leading-snug text-text italic">
           “{item.grounding.quoted_text}”
         </p>
-        <p className="mt-1 truncate font-mono text-[11px] text-text-faint">
+        <p className="mt-1 truncate text-xs text-text-faint">
           {item.conversation_id} · {item.message_id}
         </p>
         {item.evidence && item.evidence.citations.length > 0 ? (
@@ -203,29 +204,29 @@ function CandidateCard({
             {item.evidence.citations.map((citation) => (
               <li
                 key={`${citation.number}-${citation.source}`}
-                className="font-mono text-[11px] text-text-faint"
+                className="text-xs text-text-faint"
               >
-                [{citation.number}] {citation.source}
+                [{citation.number}] {sourceName(citation.source)}
                 {citation.chunk_id ? ` · ${citation.chunk_id}` : null}
               </li>
             ))}
           </ul>
         ) : (
-          <p className="mt-1 font-mono text-[11px] text-text-faint">
+          <p className="mt-1 text-xs text-text-faint">
             No retrieved-evidence citations.
           </p>
         )}
       </div>
 
       {item.review ? (
-        <p className="mt-2 font-mono text-[11px] text-text-faint">
+        <p className="mt-2 text-xs text-text-faint">
           {item.review.decision}
           {item.review.reason ? ` · ${item.review.reason}` : null}
         </p>
       ) : null}
 
       {error ? (
-        <p role="alert" className="mt-2 text-[13px] text-danger">
+        <p role="alert" className="mt-2 text-sm text-danger">
           {error}
         </p>
       ) : null}
@@ -237,7 +238,7 @@ function CandidateCard({
               type="button"
               disabled={busy !== null}
               onClick={() => approve(editing)}
-              className="rounded-md bg-accent px-4 py-1.5 text-[13px] font-medium text-on-accent transition-colors hover:bg-accent-soft disabled:opacity-50"
+              className="rounded-md bg-accent px-4 py-1.5 text-sm font-medium text-on-accent transition-colors hover:bg-accent-soft disabled:opacity-50"
             >
               {busy === 'approve' ? 'Approving…' : editing ? 'Approve with edits' : 'Approve'}
             </button>
@@ -246,7 +247,7 @@ function CandidateCard({
                 type="button"
                 disabled={busy !== null}
                 onClick={() => run('edit', () => api.editCandidate(item.id, { edited_text: draft.trim() }))}
-                className="rounded-md border border-border-strong bg-elevated px-3.5 py-1.5 text-[13px] font-medium text-text transition-colors hover:border-accent hover:text-accent-soft disabled:opacity-50"
+                className="rounded-md border border-border-strong bg-elevated px-3.5 py-1.5 text-sm font-medium text-text transition-colors hover:border-accent hover:text-accent-soft disabled:opacity-50"
               >
                 {busy === 'edit' ? 'Saving…' : 'Save edit'}
               </button>
@@ -258,7 +259,7 @@ function CandidateCard({
                   setDraft(item.edited_text ?? item.text)
                   setEditing(true)
                 }}
-                className="rounded-md border border-border-strong bg-elevated px-3.5 py-1.5 text-[13px] font-medium text-text transition-colors hover:border-accent hover:text-accent-soft disabled:opacity-50"
+                className="rounded-md border border-border-strong bg-elevated px-3.5 py-1.5 text-sm font-medium text-text transition-colors hover:border-accent hover:text-accent-soft disabled:opacity-50"
               >
                 Edit
               </button>
@@ -267,7 +268,7 @@ function CandidateCard({
               type="button"
               disabled={busy !== null}
               onClick={() => setRejecting((value) => !value)}
-              className="rounded-md border border-border-strong bg-elevated px-3.5 py-1.5 text-[13px] font-medium text-text transition-colors hover:border-accent hover:text-accent-soft disabled:opacity-50"
+              className="rounded-md border border-border-strong bg-elevated px-3.5 py-1.5 text-sm font-medium text-text transition-colors hover:border-accent hover:text-accent-soft disabled:opacity-50"
             >
               Reject
             </button>
@@ -288,12 +289,12 @@ function CandidateCard({
                 onChange={(event) => setReason(event.target.value)}
                 placeholder="Rejection reason (required)…"
                 aria-label="Rejection reason"
-                className="min-w-0 flex-1 rounded-md border border-border bg-bg px-3 py-2 text-[13px] text-text placeholder:text-text-faint focus:border-accent focus:outline-none"
+                className="min-w-0 flex-1 rounded-md border border-border bg-bg px-3 py-2 text-sm text-text placeholder:text-text-faint focus:border-accent focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={busy !== null || reason.trim().length === 0}
-                className="shrink-0 rounded-md border border-danger/40 bg-danger/10 px-3.5 py-2 text-[13px] font-medium text-danger transition-colors hover:border-danger disabled:opacity-50"
+                className="shrink-0 rounded-md border border-danger/40 bg-danger/10 px-3.5 py-2 text-sm font-medium text-danger transition-colors hover:border-danger disabled:opacity-50"
               >
                 {busy === 'reject' ? 'Rejecting…' : 'Confirm reject'}
               </button>
@@ -334,10 +335,10 @@ function MemoryList() {
                         }`}
                       >
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-[13px] font-medium text-text">
+                          <span className="block truncate text-sm font-medium text-text">
                             {item.text}
                           </span>
-                          <span className="mt-0.5 block font-mono text-[11px] text-text-faint">
+                          <span className="mt-0.5 block text-xs text-text-faint">
                             v{item.version} · {item.category}
                           </span>
                         </span>
@@ -428,18 +429,18 @@ function MemoryDetail({
                       label={`v${item.version} · ${item.status}`}
                       size="sm"
                     />
-                    <span className="font-mono text-[11px] text-text-faint">
+                    <span className="text-xs text-text-faint">
                       {item.category} · confidence {item.confidence_at_approval.toFixed(2)}
                     </span>
                     <button
                       type="button"
                       onClick={() => loadProvenance(item.id)}
-                      className="ml-auto text-[12px] text-text-muted underline-offset-2 hover:text-text hover:underline"
+                      className="ml-auto text-xs text-text-muted underline-offset-2 hover:text-text hover:underline"
                     >
                       Provenance
                     </button>
                   </div>
-                  <p className="mt-1.5 text-[13px] text-text">{item.text}</p>
+                  <p className="mt-1.5 text-sm text-text">{item.text}</p>
                 </li>
               ))}
             </ul>
@@ -451,7 +452,7 @@ function MemoryDetail({
         ) : null}
 
         {error ? (
-          <p role="alert" className="text-[13px] text-danger">
+          <p role="alert" className="text-sm text-danger">
             {error}
           </p>
         ) : null}
@@ -464,12 +465,12 @@ function MemoryDetail({
               onChange={(event) => setSupersedeText(event.target.value)}
               placeholder="New version text…"
               aria-label="New version text"
-              className="min-w-0 flex-1 rounded-md border border-border bg-bg px-3 py-2 text-[13px] text-text placeholder:text-text-faint focus:border-accent focus:outline-none"
+              className="min-w-0 flex-1 rounded-md border border-border bg-bg px-3 py-2 text-sm text-text placeholder:text-text-faint focus:border-accent focus:outline-none"
             />
             <button
               type="submit"
               disabled={superseding || supersedeText.trim().length === 0}
-              className="shrink-0 rounded-md border border-border-strong bg-elevated px-3.5 py-2 text-[13px] font-medium text-text transition-colors hover:border-accent hover:text-accent-soft disabled:opacity-50"
+              className="shrink-0 rounded-md border border-border-strong bg-elevated px-3.5 py-2 text-sm font-medium text-text transition-colors hover:border-accent hover:text-accent-soft disabled:opacity-50"
             >
               {superseding ? 'Saving…' : 'New version'}
             </button>
@@ -484,16 +485,16 @@ function ProvenanceView({ record }: { record: MemoryProvenanceResponse }) {
   const { source, conversation } = record
   return (
     <div className="rounded-md bg-elevated/40 px-4 py-3">
-      <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-text-faint">
+      <p className="text-xs text-text-faint">
         Provenance
       </p>
-      <p className="mt-1.5 text-[13px] text-text-muted italic">
+      <p className="mt-1.5 text-sm text-text-muted italic">
         “{source.quoted_text || 'No grounding quote recorded.'}”
       </p>
-      <p className="mt-1 font-mono text-[11px] text-text-faint">
+      <p className="mt-1 text-xs text-text-faint">
         message {source.seq} · {source.message_id}
       </p>
-      <p className="mt-0.5 font-mono text-[11px] text-text-faint">
+      <p className="mt-0.5 text-xs text-text-faint">
         conversation{' '}
         {conversation ? `${conversation.title} (${conversation.id})` : source.conversation_id}
       </p>
@@ -502,15 +503,15 @@ function ProvenanceView({ record }: { record: MemoryProvenanceResponse }) {
           {source.evidence.citations.map((citation) => (
             <li
               key={`${citation.number}-${citation.source}`}
-              className="font-mono text-[11px] text-text-faint"
+              className="text-xs text-text-faint"
             >
-              [{citation.number}] {citation.source}
+              [{citation.number}] {sourceName(citation.source)}
               {citation.chunk_id ? ` · ${citation.chunk_id}` : null}
             </li>
           ))}
         </ul>
       ) : (
-        <p className="mt-1 font-mono text-[11px] text-text-faint">
+        <p className="mt-1 text-xs text-text-faint">
           No retrieved-evidence citations.
         </p>
       )}

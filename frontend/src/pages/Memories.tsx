@@ -2,6 +2,7 @@ import { PageHeader } from '../components/dashboard/MetricCard'
 import { KnowledgeSources } from '../components/dashboard/KnowledgeSources'
 import { AsyncBoundary, Card, CardHeader, EmptyState, StatusBadge } from '../components/common/Card'
 import { api } from '../lib/api'
+import { sourceName } from '../lib/source'
 import { formatTimestamp, useApi } from '../lib/hooks'
 import { navigate, useRoute } from '../lib/router'
 
@@ -24,7 +25,7 @@ function MemoryList() {
           <button
             type="button"
             onClick={() => navigate('/ingest')}
-            className="rounded-md border border-accent/40 bg-accent-dim px-3.5 py-2 text-[13px] font-medium text-accent-soft transition-colors hover:border-accent hover:bg-accent/20"
+            className="rounded-md border border-accent/40 bg-accent-dim px-3.5 py-2 text-sm font-medium text-accent-soft transition-colors hover:border-accent hover:bg-accent/20"
           >
             + Add Knowledge
           </button>
@@ -37,7 +38,7 @@ function MemoryList() {
             return (
               <Card className="border-danger/30">
                 <CardHeader title="Memories" />
-                <p className="px-5 py-4 text-[13px] text-text-muted">{data.config_error}</p>
+                <p className="px-5 py-4 text-sm text-text-muted">{data.config_error}</p>
               </Card>
             )
           }
@@ -69,17 +70,17 @@ function MemoryList() {
                           className="flex w-full items-center gap-4 px-5 py-3 text-left transition-colors hover:bg-elevated/50"
                         >
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate text-[13px] font-medium text-text">
+                            <span className="block truncate text-sm font-medium text-text">
                               {source.name}
                             </span>
-                            <span className="mt-0.5 block truncate font-mono text-[11px] text-text-faint">
-                              {source.source}
+                            <span className="mt-0.5 block truncate text-xs text-text-faint">
+                              {sourceName(source.source)}
                             </span>
                           </span>
-                          <span className="shrink-0 font-mono text-[11px] uppercase text-text-muted">
+                          <span className="shrink-0 font-mono text-xs text-text-muted">
                             {source.type ?? 'unknown'}
                           </span>
-                          <span className="w-20 shrink-0 text-right font-mono text-[11px] text-text-faint">
+                          <span className="w-20 shrink-0 text-right text-xs text-text-faint">
                             {source.chunks} chunks
                           </span>
                           <span className="w-40 shrink-0 text-right">
@@ -117,7 +118,7 @@ function MemoryDetail({ id }: { id: string }) {
       <button
         type="button"
         onClick={() => navigate('/memories')}
-        className="mb-4 text-[13px] text-text-muted transition-colors hover:text-text"
+        className="mb-4 text-sm text-text-muted transition-colors hover:text-text"
       >
         ← Memories
       </button>
@@ -128,7 +129,7 @@ function MemoryDetail({ id }: { id: string }) {
             <Card>
               <CardHeader
                 title={data.name}
-                subtitle={data.source}
+                subtitle={sourceName(data.source)}
                 action={
                   <StatusBadge
                     status={
@@ -151,10 +152,10 @@ function MemoryDetail({ id }: { id: string }) {
                   ['Last ingested', formatTimestamp(data.last_ingested)],
                 ].map(([label, value]) => (
                   <div key={label} className="bg-surface px-5 py-4">
-                    <dt className="text-[10px] font-semibold uppercase tracking-[0.08em] text-text-faint">
+                    <dt className="text-xs font-semibold text-text-faint">
                       {label}
                     </dt>
-                    <dd className="mt-1.5 truncate font-mono text-[13px] text-text" title={value}>
+                    <dd className="mt-1.5 truncate font-mono text-sm text-text" title={value}>
                       {value}
                     </dd>
                   </div>
@@ -173,7 +174,7 @@ function MemoryDetail({ id }: { id: string }) {
                 <ul className="divide-y divide-border">
                   {data.chunks.map((chunk) => (
                     <li key={chunk.entry_id} className="px-5 py-4">
-                      <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-text-faint">
+                      <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-text-faint">
                         <span className="text-text-muted">chunk {chunk.chunk_index}</span>
                         {chunk.start_char !== null ? (
                           <span>
@@ -184,7 +185,7 @@ function MemoryDetail({ id }: { id: string }) {
                           <span className="truncate">§ {chunk.metadata.heading}</span>
                         ) : null}
                       </div>
-                      <p className="text-[13px] leading-relaxed whitespace-pre-wrap text-text-muted">
+                      <p className="text-sm leading-relaxed whitespace-pre-wrap text-text-muted">
                         {chunk.text}
                       </p>
                     </li>

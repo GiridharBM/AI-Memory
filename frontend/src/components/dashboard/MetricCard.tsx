@@ -1,24 +1,27 @@
 import type { ReactNode } from 'react'
 
-/** Page title block. `action` carries the page's primary control. */
+import { Shelf } from '../layout/Shelf'
+
+/** Page title block. `large` opens the reading room; `action` carries the page's primary control. */
 export function PageHeader({
   title,
   subtitle,
   action,
+  large = false,
 }: {
   title: string
   subtitle?: string
   action?: ReactNode
+  large?: boolean
 }) {
   return (
-    <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
+    <div className={large ? 'room room-large' : 'room room-small'}>
       <div>
-        <h1 className="font-display text-[28px] leading-tight font-medium tracking-tight text-text">
-          {title}
-        </h1>
-        {subtitle ? <p className="mt-1.5 text-sm text-text-muted">{subtitle}</p> : null}
+        <h1>{title}</h1>
+        {subtitle ? <p className="mt-3 max-w-[46ch] text-lg leading-snug">{subtitle}</p> : null}
+        {large && action ? <div className="mt-5">{action}</div> : null}
       </div>
-      {action}
+      {large ? <Shelf /> : action}
     </div>
   )
 }
@@ -41,15 +44,15 @@ export function MetricCard({
   unavailable?: boolean
 }) {
   return (
-    <article className="rounded-card border border-border bg-surface p-5 transition-colors duration-150 hover:border-border-strong">
+    <article className="rounded-card bg-surface p-5">
       <p
-        className={`font-display text-[32px] leading-none tracking-tight ${
+        className={`font-display text-[2.75rem] font-bold leading-none tracking-tight ${
           unavailable ? 'text-text-faint' : 'text-text'
         }`}
       >
         {value}
       </p>
-      <p className="mt-3 text-[13px] font-medium text-text-muted">{label}</p>
+      <p className="mt-3 text-sm font-medium text-text-muted">{label}</p>
       <p className="mt-1 text-xs text-text-faint">{hint}</p>
     </article>
   )

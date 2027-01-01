@@ -92,7 +92,7 @@ export function Ingest() {
                 type="button"
                 onClick={() => inputRef.current?.click()}
                 disabled={pending}
-                className="rounded-md border border-border-strong bg-elevated px-4 py-2 text-[13px] font-medium text-text transition-colors hover:border-accent hover:text-accent-soft disabled:opacity-40"
+                className="rounded-md border border-border-strong bg-elevated px-4 py-2 text-sm font-medium text-text transition-colors hover:border-accent hover:text-accent-soft disabled:opacity-40"
               >
                 Browse Files
               </button>
@@ -116,7 +116,7 @@ export function Ingest() {
               <Card>
                 <CardHeader title="Ingest from a URL" />
                 <form onSubmit={submitUrl} className="flex flex-wrap items-end gap-3 p-5">
-                  <label className="flex flex-col gap-1.5 text-[11px] text-text-faint">
+                  <label className="flex flex-col gap-1.5 text-xs text-text-faint">
                     Source
                     <select
                       value={urlKind}
@@ -130,20 +130,20 @@ export function Ingest() {
                       ))}
                     </select>
                   </label>
-                  <label className="flex min-w-64 flex-1 flex-col gap-1.5 text-[11px] text-text-faint">
+                  <label className="flex min-w-64 flex-1 flex-col gap-1.5 text-xs text-text-faint">
                     URL
                     <input
                       type="url"
                       value={url}
                       onChange={(event) => setUrl(event.target.value)}
                       placeholder="https://github.com/…"
-                      className="rounded-md border border-border bg-elevated px-2.5 py-2 text-[13px] text-text placeholder:text-text-faint focus:outline-none"
+                      className="rounded-md border border-border bg-elevated px-2.5 py-2 text-sm text-text placeholder:text-text-faint focus:outline-none"
                     />
                   </label>
                   <button
                     type="submit"
                     disabled={pending || url.trim().length === 0}
-                    className="rounded-md bg-accent px-4 py-2 text-[13px] font-medium text-on-accent transition-colors hover:bg-accent-soft disabled:opacity-40"
+                    className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-on-accent transition-colors hover:bg-accent-soft disabled:opacity-40"
                   >
                     Ingest
                   </button>
@@ -189,7 +189,7 @@ export function Ingest() {
                 />
               }
             />
-            <dl className="divide-y divide-border text-[13px]">
+            <dl className="divide-y divide-border text-sm">
               {outcome.data.message ? (
                 <div className="px-5 py-3 text-text-muted">{outcome.data.message}</div>
               ) : null}
@@ -215,7 +215,7 @@ export function Ingest() {
               )}
             </dl>
             {outcome.data.graph_warning ? (
-              <p className="border-t border-border px-5 py-3 text-[13px] text-warning">
+              <p className="border-t border-border px-5 py-3 text-sm text-warning">
                 {outcome.data.graph_warning}
               </p>
             ) : null}
@@ -231,14 +231,14 @@ export function Ingest() {
             {(data) =>
               data.available ? (
                 <div className="px-5 py-4">
-                  <p className="mb-3 font-mono text-[11px] text-text-faint">
+                  <p className="mb-3 text-xs text-text-faint">
                     {data.extension_count} file extensions
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {data.extensions?.map((extension) => (
                       <span
                         key={extension}
-                        className="rounded border border-border bg-elevated px-1.5 py-0.5 font-mono text-[11px] text-text-muted"
+                        className="rounded border border-border bg-elevated px-1.5 py-0.5 font-mono text-xs text-text-muted"
                       >
                         {extension}
                       </span>
@@ -246,7 +246,7 @@ export function Ingest() {
                   </div>
                 </div>
               ) : (
-                <p className="px-5 py-4 text-[13px]">
+                <p className="px-5 py-4 text-sm">
                   <NotAvailable />
                 </p>
               )

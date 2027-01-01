@@ -16,15 +16,16 @@ export function Dashboard() {
   return (
     <>
       <PageHeader
-        title="Dashboard"
-        subtitle="Your personal knowledge system at a glance."
+        large
+        title="Everything you kept, on one shelf."
+        subtitle="PAM reads your files on this computer and answers from them."
         action={
           <button
             type="button"
             onClick={() => navigate('/ingest')}
-            className="rounded-md border border-accent/40 bg-accent-dim px-3.5 py-2 text-[13px] font-medium text-accent-soft transition-colors hover:border-accent hover:bg-accent/20"
+            className="min-h-11 rounded-xl bg-accent px-5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-soft"
           >
-            + Add Knowledge
+            Add a file
           </button>
         }
       />
@@ -79,7 +80,7 @@ export function Dashboard() {
                 />
                 <MetricCard
                   value={
-                    <span className="text-[20px] uppercase">{data.state}</span>
+                    <span className="text-[2rem] capitalize">{data.state}</span>
                   }
                   label="System"
                   hint="Runtime status"
@@ -89,7 +90,7 @@ export function Dashboard() {
 
               {unavailable ? (
                 <Card className="border-warning/30">
-                  <div className="px-5 py-4 text-[13px] text-text-muted">
+                  <div className="px-5 py-4 text-sm text-text-muted">
                     Some counts could not be read from the vector store. <NotAvailable />
                   </div>
                 </Card>
@@ -116,7 +117,7 @@ export function Dashboard() {
 
                   <Card>
                     <CardHeader title="Ledger" subtitle="Durable ingestion record" />
-                    <dl className="divide-y divide-border text-[13px]">
+                    <dl className="divide-y divide-border text-sm">
                       {[
                         ['Ledger entries', m.ledger_entries],
                         ['Successful ingests', m.processed],

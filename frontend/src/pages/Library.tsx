@@ -44,7 +44,7 @@ function ArtifactList() {
                   <button
                     type="button"
                     onClick={() => navigate('/generate')}
-                    className="rounded-md border border-accent/40 bg-accent-dim px-3.5 py-2 text-[13px] font-medium text-accent-soft transition-colors hover:border-accent hover:bg-accent/20"
+                    className="rounded-md border border-accent/40 bg-accent-dim px-3.5 py-2 text-sm font-medium text-accent-soft transition-colors hover:border-accent hover:bg-accent/20"
                   >
                     Generate something
                   </button>
@@ -66,17 +66,17 @@ function ArtifactList() {
                       className="flex w-full items-center gap-4 px-5 py-3 text-left transition-colors hover:bg-elevated/50"
                     >
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[13px] font-medium text-text">
+                        <span className="block truncate text-sm font-medium text-text">
                           {artifact.title}
                         </span>
-                        <span className="mt-0.5 block truncate font-mono text-[11px] text-text-faint">
+                        <span className="mt-0.5 block truncate text-xs text-text-faint">
                           {artifact.job_id} · v{artifact.version}
                         </span>
                       </span>
-                      <span className="shrink-0 font-mono text-[11px] text-text-muted">
+                      <span className="shrink-0 font-mono text-xs text-text-muted">
                         {artifact.kind}
                       </span>
-                      <span className="w-36 shrink-0 text-right font-mono text-[11px] text-text-faint">
+                      <span className="w-36 shrink-0 text-right text-xs text-text-faint">
                         {formatTimestamp(artifact.created_at)}
                       </span>
                     </button>
@@ -101,7 +101,7 @@ function ArtifactDetail({ id }: { id: string }) {
       <button
         type="button"
         onClick={() => navigate('/library')}
-        className="mb-4 text-[13px] text-text-muted transition-colors hover:text-text"
+        className="mb-4 text-sm text-text-muted transition-colors hover:text-text"
       >
         ← Library
       </button>
@@ -123,11 +123,11 @@ function ArtifactDetail({ id }: { id: string }) {
                   ['Updated', formatTimestamp(data.updated_at)],
                 ].map(([label, value]) => (
                       <div key={label} className="bg-surface px-5 py-4">
-                        <dt className="text-[13px] font-medium text-text-muted">
+                        <dt className="text-sm font-medium text-text-muted">
                           {label}
                         </dt>
                     <dd
-                      className="mt-1.5 truncate font-mono text-[13px] text-text"
+                      className="mt-1.5 truncate font-mono text-sm text-text"
                       title={value}
                     >
                       {value}
@@ -152,15 +152,15 @@ function ArtifactDetail({ id }: { id: string }) {
                       {versionData.versions.map((row) => (
                         <li
                           key={row.artifact_id}
-                          className="flex items-center gap-4 px-5 py-3 text-[13px]"
+                          className="flex items-center gap-4 px-5 py-3 text-sm"
                         >
-                          <span className="font-mono text-[11px] text-text-muted">
+                          <span className="font-mono text-xs text-text-muted">
                             v{row.version}
                           </span>
-                          <span className="min-w-0 flex-1 truncate font-mono text-[11px] text-text-faint">
+                          <span className="min-w-0 flex-1 truncate text-xs text-text-faint">
                             {row.artifact_id}
                           </span>
-                          <span className="font-mono text-[11px] text-text-faint">
+                          <span className="text-xs text-text-faint">
                             {formatTimestamp(row.created_at)}
                           </span>
                         </li>
@@ -185,16 +185,16 @@ function ArtifactDetail({ id }: { id: string }) {
                       {provenanceData.records.map((record, index) => (
                         <li
                           key={`${record.source_id}-${record.chunk_index ?? index}`}
-                          className="px-5 py-3 text-[13px]"
+                          className="px-5 py-3 text-sm"
                         >
-                          <span className="font-mono text-[11px] text-text-muted">
+                          <span className="font-mono text-xs text-text-muted">
                             {record.role}
                           </span>{' '}
-                          <span className="font-mono text-[12px] text-text">
+                          <span className="font-mono text-xs text-text">
                             {record.source_id}
                           </span>
                           {record.chunk_index !== null ? (
-                            <span className="ml-2 font-mono text-[11px] text-text-faint">
+                            <span className="ml-2 text-xs text-text-faint">
                               chunk {record.chunk_index}
                             </span>
                           ) : null}
