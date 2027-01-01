@@ -45,7 +45,7 @@ export function KnowledgeSources({
       <ul className="space-y-2.5 px-5 py-4">
         {slices.map((slice) => (
           <li key={slice.name} className="grid grid-cols-[minmax(0,7rem)_1fr_auto] items-center gap-3">
-            <span className="truncate font-mono text-[11px] uppercase tracking-wide text-text-muted">
+            <span className="truncate font-mono text-xs text-text-muted">
               {slice.name}
             </span>
             <span
@@ -57,7 +57,7 @@ export function KnowledgeSources({
                 style={{ width: `${Math.max(3, (slice.chunks / max) * 100)}%` }}
               />
             </span>
-            <span className="w-12 text-right font-mono text-[11px] text-text-faint">
+            <span className="w-12 text-right text-xs text-text-faint">
               {slice.chunks}
             </span>
           </li>

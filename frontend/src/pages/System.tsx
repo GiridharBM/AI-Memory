@@ -16,7 +16,7 @@ export function Diagnostics() {
           !data.available || !data.environment || !data.models || !data.retrieval || !data.ingestion || !data.storage ? (
             <Card className="border-danger/30">
               <CardHeader title="Diagnostics" />
-              <p className="px-5 py-4 text-[13px] text-text-muted">{data.config_error}</p>
+              <p className="px-5 py-4 text-sm text-text-muted">{data.config_error}</p>
             </Card>
           ) : (
             <div className="space-y-6">
@@ -57,7 +57,7 @@ export function Diagnostics() {
                     }
                   />
                   {data.models.ollama_detail ? (
-                    <p className="mt-1.5 font-mono text-[11px] text-text-faint">
+                    <p className="mt-1.5 text-xs text-text-faint">
                       {data.models.ollama_detail}
                     </p>
                   ) : null}
@@ -104,8 +104,8 @@ export function Diagnostics() {
                   {data.storage.directories.map((directory) => (
                     <li key={directory.label} className="flex items-center justify-between gap-4 px-5 py-2.5">
                       <span className="min-w-0">
-                        <span className="block text-[13px] text-text-muted">{directory.label}</span>
-                        <span className="block truncate font-mono text-[11px] text-text-faint">
+                        <span className="block text-sm text-text-muted">{directory.label}</span>
+                        <span className="block truncate text-xs text-text-faint">
                           {directory.detail}
                         </span>
                       </span>
@@ -139,7 +139,7 @@ export function Storage() {
           !data.available ? (
             <Card className="border-danger/30">
               <CardHeader title="Storage" />
-              <p className="px-5 py-4 text-[13px] text-text-muted">{data.config_error}</p>
+              <p className="px-5 py-4 text-sm text-text-muted">{data.config_error}</p>
             </Card>
           ) : (
             <div className="space-y-6">
@@ -196,7 +196,7 @@ function Rows({ rows }: { rows: [string, string][] }) {
     <dl className="divide-y divide-border">
       {rows.map(([label, value]) => (
         <div key={label} className="flex items-start justify-between gap-4 px-5 py-2.5">
-          <dt className="shrink-0 text-[13px] text-text-muted">{label}</dt>
+          <dt className="shrink-0 text-sm text-text-muted">{label}</dt>
           <dd className="min-w-0 text-right font-mono text-xs break-all text-text">
             {value === 'Not available' ? (
               <span className="text-text-faint italic">{value}</span>

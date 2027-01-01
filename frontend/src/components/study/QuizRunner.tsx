@@ -3,7 +3,7 @@ import { useState } from 'react'
 import type { StudyQuestion } from './study'
 
 const controlClass =
-  'min-h-[44px] rounded-md border border-border-strong bg-elevated px-4 py-2 text-[13px] font-medium text-text transition-colors hover:border-accent hover:text-accent-soft disabled:opacity-40'
+  'min-h-[44px] rounded-md border border-border-strong bg-elevated px-4 py-2 text-sm font-medium text-text transition-colors hover:border-accent hover:text-accent-soft disabled:opacity-40'
 
 export function QuizRunner({ questions }: { questions: StudyQuestion[] }) {
   const [index, setIndex] = useState(0)
@@ -50,13 +50,13 @@ export function QuizRunner({ questions }: { questions: StudyQuestion[] }) {
   if (finished && !reviewing) {
     return (
       <div className="mx-auto w-full max-w-[700px] text-center">
-        <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-text-faint">
+        <p className="text-xs text-text-faint">
           Quiz complete
         </p>
         <p className="mt-2 font-display text-[26px] text-text">
           {correctCount} / {total} correct
         </p>
-        <p className="mt-1 font-mono text-[13px] text-text-muted">{percent}%</p>
+        <p className="mt-1 font-mono text-sm text-text-muted">{percent}%</p>
         <div className="mt-4 flex flex-wrap justify-center gap-2">
           <button type="button" onClick={() => setReviewing(true)} className={controlClass}>
             Review answers
@@ -72,7 +72,7 @@ export function QuizRunner({ questions }: { questions: StudyQuestion[] }) {
   if (finished && reviewing) {
     return (
       <div className="mx-auto w-full max-w-[700px]">
-        <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-text-faint">
+        <p className="text-xs text-text-faint">
           Review · {correctCount} / {total} correct
         </p>
         <ul className="mt-3 space-y-4">
@@ -80,18 +80,18 @@ export function QuizRunner({ questions }: { questions: StudyQuestion[] }) {
             const wasCorrect = checked[i] && selected[i] === item.correctAnswer
             return (
               <li key={i} className="rounded-md border border-border px-4 py-3">
-                <p className="text-[11px] font-medium text-text-muted">
+                <p className="text-xs font-medium text-text-muted">
                   Question {i + 1}{' '}
                   <span className={wasCorrect ? 'text-success' : 'text-danger'}>
                     {wasCorrect ? '✓ Correct' : '✗ Incorrect'}
                   </span>
                 </p>
-                <p className="mt-1 text-[14px] font-medium text-text">{item.question}</p>
-                <p className="mt-1 text-[13px] text-text-muted">
+                <p className="mt-1 text-sm font-medium text-text">{item.question}</p>
+                <p className="mt-1 text-sm text-text-muted">
                   Your answer: {selected[i] ?? '—'} · Correct: {item.correctAnswer}
                 </p>
                 {item.feedback ? (
-                  <p className="mt-1 text-[13px] text-text-muted">{item.feedback}</p>
+                  <p className="mt-1 text-sm text-text-muted">{item.feedback}</p>
                 ) : null}
               </li>
             )
@@ -111,7 +111,7 @@ export function QuizRunner({ questions }: { questions: StudyQuestion[] }) {
 
   return (
     <div className="mx-auto w-full max-w-[700px]">
-      <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-text-faint">
+      <p className="text-xs text-text-faint">
         Question {index + 1} of {total}
       </p>
       <div aria-hidden="true" className="mt-2 flex items-center gap-1.5">
@@ -151,7 +151,7 @@ export function QuizRunner({ questions }: { questions: StudyQuestion[] }) {
           return (
             <label
               key={option}
-              className={`flex min-h-[44px] cursor-pointer items-center gap-3 rounded-md border px-4 py-2.5 text-[14px] transition-colors ${optionClass} ${isChecked ? 'cursor-default' : ''}`}
+              className={`flex min-h-[44px] cursor-pointer items-center gap-3 rounded-md border px-4 py-2.5 text-sm transition-colors ${optionClass} ${isChecked ? 'cursor-default' : ''}`}
             >
               <input
                 type="radio"
@@ -167,7 +167,7 @@ export function QuizRunner({ questions }: { questions: StudyQuestion[] }) {
               <span className="min-w-0 flex-1 text-text">
                 {option}
                 {marker ? (
-                  <span className={`ml-2 text-[12px] font-medium ${isAnswer ? 'text-success' : 'text-danger'}`}>
+                  <span className={`ml-2 text-xs font-medium ${isAnswer ? 'text-success' : 'text-danger'}`}>
                     {marker}
                   </span>
                 ) : null}
@@ -178,12 +178,12 @@ export function QuizRunner({ questions }: { questions: StudyQuestion[] }) {
       </div>
 
       {isChecked ? (
-        <p role="status" className={`mt-3 text-[14px] font-medium ${isCorrect ? 'text-success' : 'text-danger'}`}>
+        <p role="status" className={`mt-3 text-sm font-medium ${isCorrect ? 'text-success' : 'text-danger'}`}>
           {isCorrect ? '✓ Correct' : '✗ Incorrect'}
         </p>
       ) : null}
       {isChecked && question.feedback ? (
-        <p className="mt-2 text-[13px] leading-relaxed text-text-muted">{question.feedback}</p>
+        <p className="mt-2 text-sm leading-relaxed text-text-muted">{question.feedback}</p>
       ) : null}
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
@@ -200,7 +200,7 @@ export function QuizRunner({ questions }: { questions: StudyQuestion[] }) {
             type="button"
             onClick={checkAnswer}
             disabled={picked === null}
-            className="min-h-[44px] rounded-md bg-accent px-5 py-2 text-[13px] font-medium text-on-accent transition-colors hover:bg-accent-soft disabled:opacity-40"
+            className="min-h-[44px] rounded-md bg-accent px-5 py-2 text-sm font-medium text-on-accent transition-colors hover:bg-accent-soft disabled:opacity-40"
           >
             Check answer
           </button>

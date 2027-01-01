@@ -43,7 +43,7 @@ export function Retrieval() {
           !data.available ? (
             <Card className="border-danger/30">
               <CardHeader title="Retrieval" />
-              <p className="px-5 py-4 text-[13px] text-text-muted">{data.config_error}</p>
+              <p className="px-5 py-4 text-sm text-text-muted">{data.config_error}</p>
             </Card>
           ) : (
             <div className="space-y-6">
@@ -65,7 +65,7 @@ export function Retrieval() {
                   }
                 />
                 {toggleError ?? flags.error ? (
-                  <p role="alert" className="px-5 pb-4 text-[13px] text-danger">
+                  <p role="alert" className="px-5 pb-4 text-sm text-danger">
                     {toggleError ?? flags.error}
                   </p>
                 ) : null}
@@ -84,7 +84,7 @@ export function Retrieval() {
                     ] as [string, string | number][]
                   ).map(([label, value]) => (
                     <div key={label} className="bg-surface px-5 py-4">
-                      <dt className="text-[13px] font-medium text-text-muted">
+                      <dt className="text-sm font-medium text-text-muted">
                         {label}
                       </dt>
                       <dd className="mt-1.5 font-mono text-sm text-text">{value}</dd>
@@ -111,7 +111,7 @@ export function Activity() {
         subtitle="Ingestion events recorded in PAM's durable manifest ledger."
       />
       <Card className="mb-6">
-        <p className="px-5 py-3.5 text-[13px] text-text-muted">
+        <p className="px-5 py-3.5 text-sm text-text-muted">
           PAM records ingestion events only. Searches, QA queries, configuration
           changes and diagnostic runs are not persisted, so they do not appear here.
         </p>
@@ -125,7 +125,7 @@ export function Activity() {
               subtitle={data.available ? `${data.total ?? data.events.length} recorded events` : 'Unavailable'}
             />
             {!data.available ? (
-              <p className="px-5 py-5 text-[13px]">
+              <p className="px-5 py-5 text-sm">
                 <NotAvailable />
               </p>
             ) : data.events.length === 0 ? (
@@ -135,9 +135,9 @@ export function Activity() {
               />
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-[13px]">
+                <table className="w-full text-left text-sm">
                   <thead>
-                    <tr className="border-b border-border text-[13px] text-text-faint">
+                    <tr className="border-b border-border text-sm text-text-faint">
                       <th scope="col" className="px-5 py-2.5 font-semibold">When</th>
                       <th scope="col" className="px-5 py-2.5 font-semibold">Source</th>
                       <th scope="col" className="px-5 py-2.5 font-semibold">Status</th>
@@ -148,7 +148,7 @@ export function Activity() {
                   <tbody className="divide-y divide-border">
                     {data.events.map((event, index) => (
                       <tr key={`${event.at}-${event.filename}-${index}`}>
-                        <td className="px-5 py-2.5 font-mono text-[11px] whitespace-nowrap text-text-faint">
+                        <td className="px-5 py-2.5 font-mono text-xs whitespace-nowrap text-text-faint">
                           {formatTimestamp(event.at)}
                         </td>
                         <td className="max-w-72 truncate px-5 py-2.5 text-text">
@@ -170,7 +170,7 @@ export function Activity() {
                         <td className="px-5 py-2.5 text-right font-mono text-xs text-text-muted">
                           {event.chunks_stored ?? '—'}
                         </td>
-                        <td className="max-w-56 truncate px-5 py-2.5 font-mono text-[11px] text-text-faint">
+                        <td className="max-w-56 truncate px-5 py-2.5 text-xs text-text-faint">
                           {event.error_reason ?? event.note ?? '—'}
                         </td>
                       </tr>
@@ -209,9 +209,9 @@ function GenerationJobs() {
                 subtitle={`${data.total} tracked job${data.total === 1 ? '' : 's'}`}
               />
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-[13px]">
+                <table className="w-full text-left text-sm">
                   <thead>
-                    <tr className="border-b border-border text-[13px] text-text-faint">
+                    <tr className="border-b border-border text-sm text-text-faint">
                       <th scope="col" className="px-5 py-2.5 font-semibold">When</th>
                       <th scope="col" className="px-5 py-2.5 font-semibold">Task</th>
                       <th scope="col" className="px-5 py-2.5 font-semibold">Status</th>
@@ -222,10 +222,10 @@ function GenerationJobs() {
                   <tbody className="divide-y divide-border">
                     {data.jobs.map((job) => (
                       <tr key={job.job_id}>
-                        <td className="px-5 py-2.5 font-mono text-[11px] whitespace-nowrap text-text-faint">
+                        <td className="px-5 py-2.5 font-mono text-xs whitespace-nowrap text-text-faint">
                           {formatTimestamp(job.created_at)}
                         </td>
-                        <td className="px-5 py-2.5 font-mono text-[11px] text-text-muted">
+                        <td className="px-5 py-2.5 font-mono text-xs text-text-muted">
                           {job.task_type}
                         </td>
                         <td className="px-5 py-2.5">
@@ -244,7 +244,7 @@ function GenerationJobs() {
                         <td className="px-5 py-2.5 text-right font-mono text-xs text-text-muted">
                           {job.progress}%
                         </td>
-                        <td className="max-w-56 truncate px-5 py-2.5 font-mono text-[11px] text-text-faint">
+                        <td className="max-w-56 truncate px-5 py-2.5 text-xs text-text-faint">
                           {job.stage || '—'}
                         </td>
                       </tr>
@@ -272,7 +272,7 @@ export function Evaluation() {
       />
 
       <Card className="mb-6">
-        <p className="px-5 py-3.5 text-[13px] text-text-muted">
+        <p className="px-5 py-3.5 text-sm text-text-muted">
           PAM evaluates offline against frozen corpora; there is no runtime
           evaluation service. Headline metrics are{' '}
           <span className="text-text">Not available</span> from a running system,
@@ -292,16 +292,16 @@ export function Evaluation() {
               }
             />
             {!data.available ? (
-              <p className="px-5 py-5 text-[13px]">
+              <p className="px-5 py-5 text-sm">
                 <NotAvailable />
               </p>
             ) : (data.artifacts?.length ?? 0) === 0 ? (
               <EmptyState title="No evaluation artifacts found." />
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-[13px]">
+                <table className="w-full text-left text-sm">
                   <thead>
-                    <tr className="border-b border-border text-[13px] text-text-faint">
+                    <tr className="border-b border-border text-sm text-text-faint">
                       <th scope="col" className="px-5 py-2.5 font-semibold">Artifact</th>
                       <th scope="col" className="px-5 py-2.5 font-semibold">Kind</th>
                       <th scope="col" className="px-5 py-2.5 text-right font-semibold">Size</th>
@@ -314,13 +314,13 @@ export function Evaluation() {
                         <td className="px-5 py-2.5 font-mono text-xs text-text">
                           {artifact.name}
                         </td>
-                        <td className="px-5 py-2.5 font-mono text-[11px] text-text-faint">
+                        <td className="px-5 py-2.5 text-xs text-text-faint">
                           {artifact.kind}
                         </td>
                         <td className="px-5 py-2.5 text-right font-mono text-xs text-text-muted">
                           {formatBytes(artifact.size_bytes)}
                         </td>
-                        <td className="px-5 py-2.5 text-right text-[11px] text-text-faint italic">
+                        <td className="px-5 py-2.5 text-right text-xs text-text-faint italic">
                           Not available
                         </td>
                       </tr>
@@ -347,7 +347,7 @@ export function Configuration() {
         subtitle="The configuration PAM actually resolved at runtime."
       />
       <Card className="mb-6">
-        <p className="px-5 py-3.5 text-[13px] text-text-muted">
+        <p className="px-5 py-3.5 text-sm text-text-muted">
           Read-only. PAM configuration stays backend-authoritative and is never
           round-tripped through the browser, so this view cannot drift from what
           the running system uses.
@@ -359,7 +359,7 @@ export function Configuration() {
           !data.available ? (
             <Card className="border-danger/30">
               <CardHeader title="Configuration" />
-              <p className="px-5 py-4 text-[13px] text-text-muted">{data.config_error}</p>
+              <p className="px-5 py-4 text-sm text-text-muted">{data.config_error}</p>
             </Card>
           ) : (
             <div className="space-y-4">
@@ -389,7 +389,7 @@ function ConfigTree({ node, depth }: { node: unknown; depth: number }) {
   if (Array.isArray(node)) {
     if (node.length === 0) {
       return (
-        <div className="px-5 py-1.5 font-mono text-xs text-text-faint" style={{ paddingLeft: 20 + depth * 14 }}>
+        <div className="px-5 py-1.5 text-xs text-text-faint" style={{ paddingLeft: 20 + depth * 14 }}>
           (empty)
         </div>
       )
@@ -413,7 +413,7 @@ function ConfigTree({ node, depth }: { node: unknown; depth: number }) {
             {typeof value === 'object' && value !== null ? (
               <>
                 <p
-                  className="pt-2 pb-0.5 text-[13px] font-medium text-text-muted"
+                  className="pt-2 pb-0.5 text-sm font-medium text-text-muted"
                   style={{ paddingLeft: 20 + depth * 14 }}
                 >
                   {key}
@@ -425,7 +425,7 @@ function ConfigTree({ node, depth }: { node: unknown; depth: number }) {
                 className="flex flex-wrap items-baseline gap-x-3 px-5 py-1"
                 style={{ paddingLeft: 20 + depth * 14 }}
               >
-                <span className="text-[12px] text-text-muted">{key}</span>
+                <span className="text-xs text-text-muted">{key}</span>
                 <span className="font-mono text-xs break-all text-text">
                   {typeof value === 'boolean' ? (value ? 'true' : 'false') : String(value)}
                 </span>

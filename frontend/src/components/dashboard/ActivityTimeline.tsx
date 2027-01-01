@@ -61,10 +61,10 @@ export function ActivityTimeline({ events, available }: { events: ActivityEvent[
             />
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                <p className="truncate text-[13px] font-medium text-text">
+                <p className="truncate text-sm font-medium text-text">
                   {event.filename ?? 'Unknown source'}
                 </p>
-                <time className="shrink-0 font-mono text-[11px] text-text-faint">
+                <time className="shrink-0 text-xs text-text-faint">
                   {formatTimestamp(event.at)}
                 </time>
               </div>
@@ -76,7 +76,7 @@ export function ActivityTimeline({ events, available }: { events: ActivityEvent[
                 {event.extension ? <span className="font-mono text-text-faint">{event.extension}</span> : null}
               </p>
               {event.error_reason ? (
-                <p className="mt-1.5 font-mono text-[11px] break-words text-danger">
+                <p className="mt-1.5 font-mono text-xs break-words text-danger">
                   {event.error_reason}
                 </p>
               ) : null}
@@ -104,9 +104,9 @@ export function SystemHealth({ health }: { health: Record<string, HealthItem> })
           {items.map((item) => (
             <div key={item.label} className="flex items-center justify-between gap-4 px-5 py-3">
               <dt className="min-w-0">
-                <span className="block text-[13px] text-text-muted">{item.label}</span>
+                <span className="block text-sm text-text-muted">{item.label}</span>
                 {item.detail ? (
-                  <span className="mt-0.5 block truncate font-mono text-[11px] text-text-faint">
+                  <span className="mt-0.5 block truncate text-xs text-text-faint">
                     {item.detail}
                   </span>
                 ) : null}

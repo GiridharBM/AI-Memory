@@ -24,10 +24,10 @@ const TASKS: { value: GenerateTaskValue; label: string }[] = [
 ]
 
 const inputClass =
-  'w-full rounded-md border border-border bg-bg px-3 py-2 text-[13px] text-text placeholder:text-text-faint focus:border-accent focus:outline-none'
+  'w-full rounded-md border border-border bg-bg px-3 py-2 text-sm text-text placeholder:text-text-faint focus:border-accent focus:outline-none'
 
 const labelClass =
-  'mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.08em] text-text-faint'
+  'mb-1.5 block text-xs font-semibold text-text-faint'
 
 function NumberField({
   label,
@@ -121,7 +121,7 @@ function CheckField({
   onChange: (value: boolean) => void
 }) {
   return (
-    <label className="flex items-center gap-2.5 text-[13px] text-text">
+    <label className="flex items-center gap-2.5 text-sm text-text">
       <input
         type="checkbox"
         checked={checked}
@@ -246,7 +246,7 @@ export function Generate() {
                     type="button"
                     onClick={() => setTask(item.value)}
                     aria-pressed={task === item.value}
-                    className={`rounded-md border px-3.5 py-2 text-[13px] font-medium transition-colors ${
+                    className={`rounded-md border px-3.5 py-2 text-sm font-medium transition-colors ${
                       task === item.value
                         ? 'border-accent bg-accent-dim text-accent-soft'
                         : 'border-border text-text-muted hover:border-accent/50 hover:text-text'
@@ -282,7 +282,7 @@ export function Generate() {
                   setShowAdvancedScope((value) => !value)
                 }}
                 aria-expanded={showAdvancedScope}
-                className="text-[13px] text-text-muted transition-colors hover:text-text"
+                className="text-sm text-text-muted transition-colors hover:text-text"
               >
                 {showAdvancedScope ? '▾' : '▸'} Advanced scope
               </button>
@@ -301,7 +301,7 @@ export function Generate() {
                         type="button"
                         onClick={() => setScopeKind(value)}
                         aria-pressed={scopeKind === value}
-                        className={`rounded-md border px-3.5 py-2 text-[13px] font-medium transition-colors ${
+                        className={`rounded-md border px-3.5 py-2 text-sm font-medium transition-colors ${
                           scopeKind === value
                             ? 'border-accent bg-accent-dim text-accent-soft'
                             : 'border-border text-text-muted hover:border-accent/50 hover:text-text'
@@ -453,7 +453,7 @@ export function Generate() {
             </div>
 
             {submitError ? (
-              <p role="alert" className="text-[13px] text-danger">
+              <p role="alert" className="text-sm text-danger">
                 {submitError}
               </p>
             ) : null}
@@ -461,7 +461,7 @@ export function Generate() {
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-md border border-accent/40 bg-accent-dim px-4 py-2 text-[13px] font-medium text-accent-soft transition-colors hover:border-accent hover:bg-accent/20 disabled:opacity-50"
+              className="rounded-md border border-accent/40 bg-accent-dim px-4 py-2 text-sm font-medium text-accent-soft transition-colors hover:border-accent hover:bg-accent/20 disabled:opacity-50"
             >
               {submitting ? 'Submitting…' : 'Generate'}
             </button>
@@ -482,16 +482,16 @@ function JobProgress({ jobId }: { jobId: string }) {
       <CardHeader title="Job" subtitle={jobId} />
       <div className="space-y-4 px-5 py-5">
         {loading && job === null ? (
-          <p className="text-[13px] text-text-muted">Starting…</p>
+          <p className="text-sm text-text-muted">Starting…</p>
         ) : null}
         {error ? (
-          <p role="alert" className="text-[13px] text-danger">
+          <p role="alert" className="text-sm text-danger">
             {error}
           </p>
         ) : null}
         {job ? (
           <>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px]">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
               <span>
                 Status: <strong className="font-medium text-text">{job.status}</strong>
               </span>
@@ -518,7 +518,7 @@ function JobProgress({ jobId }: { jobId: string }) {
               </p>
             ) : null}
             {job.status === 'cancelled' ? (
-              <p className="text-[13px] text-text-muted">Cancelled. No artifact was produced.</p>
+              <p className="text-sm text-text-muted">Cancelled. No artifact was produced.</p>
             ) : null}
             {(job.status === 'pending' || job.status === 'processing') && (
               <button
@@ -563,9 +563,9 @@ export function ArtifactView({
 }) {
   return (
     <div className={compact ? '' : 'space-y-4'}>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px]">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
         <strong className="font-medium text-text">{artifact.title}</strong>
-        <span className="font-mono text-[11px] uppercase text-text-muted">{artifact.kind}</span>
+        <span className="font-mono text-xs text-text-muted">{artifact.kind}</span>
         <span className="text-text-faint">v{artifact.version}</span>
       </div>
       {artifact.kind === 'mindmap' && artifact.content ? (
@@ -582,7 +582,7 @@ export function ArtifactView({
       {artifact.content_ref ? (
         <a
           href={api.artifactContentUrl(artifact.artifact_id)}
-          className="inline-block rounded-md border border-accent/40 bg-accent-dim px-3.5 py-2 text-[13px] font-medium text-accent-soft transition-colors hover:border-accent hover:bg-accent/20"
+          className="inline-block rounded-md border border-accent/40 bg-accent-dim px-3.5 py-2 text-sm font-medium text-accent-soft transition-colors hover:border-accent hover:bg-accent/20"
         >
           Download file
         </a>
@@ -591,7 +591,7 @@ export function ArtifactView({
         <button
           type="button"
           onClick={() => navigate(`/library/${artifact.artifact_id}`)}
-          className="ml-3 text-[13px] text-text-muted transition-colors hover:text-text"
+          className="ml-3 text-sm text-text-muted transition-colors hover:text-text"
         >
           Open in Library →
         </button>

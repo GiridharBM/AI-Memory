@@ -8,6 +8,7 @@ import {
   type CanvasNode,
 } from '../components/graph/KnowledgeCanvas'
 import { ApiError, api } from '../lib/api'
+import { sourceName } from '../lib/source'
 import { useApi } from '../lib/hooks'
 import { navigate, useRoute } from '../lib/router'
 import type { MindMapNode } from '../lib/types'
@@ -21,7 +22,7 @@ function isYouTubeSource(source: string): boolean {
 }
 
 const controlClass =
-  'min-h-[44px] rounded-md border border-border bg-surface px-3.5 py-2 text-[13px] font-medium text-text-muted transition-colors hover:border-accent hover:text-text disabled:opacity-40'
+  'min-h-[44px] rounded-md border border-border bg-surface px-3.5 py-2 text-sm font-medium text-text-muted transition-colors hover:border-accent hover:text-text disabled:opacity-40'
 
 export function MindMap() {
   const route = useRoute()
@@ -251,7 +252,7 @@ export function MindMap() {
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="Search knowledge map…"
                   aria-label="Search loaded nodes"
-                  className="min-w-0 flex-1 rounded-md border border-border bg-surface px-3 py-2 text-[13px] text-text placeholder:text-text-faint focus:border-accent focus:outline-none sm:max-w-xs"
+                  className="min-w-0 flex-1 rounded-md border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-text-faint focus:border-accent focus:outline-none sm:max-w-xs"
                 />
                 <button
                   type="button"
@@ -273,7 +274,7 @@ export function MindMap() {
                 <Card>
                   <div className="px-5 py-3">
                     {matches.length === 0 ? (
-                      <p className="text-[13px] text-text-muted">
+                      <p className="text-sm text-text-muted">
                         No loaded nodes match — try expanding the graph first.
                       </p>
                     ) : (
@@ -290,10 +291,10 @@ export function MindMap() {
                               }}
                               className="flex w-full items-center gap-3 px-1 py-2 text-left"
                             >
-                              <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-text">
+                              <span className="min-w-0 flex-1 truncate text-sm font-medium text-text">
                                 {node.label}
                               </span>
-                              <span className="shrink-0 font-mono text-[11px] text-text-faint">
+                              <span className="shrink-0 text-xs text-text-faint">
                                 {node.node_type}
                               </span>
                             </button>
@@ -326,7 +327,7 @@ export function MindMap() {
                 {selected !== null || selectedEdge !== null ? (
                   <div className="absolute top-3 right-3 bottom-3 w-72 max-w-[85%] overflow-y-auto rounded-md border border-border bg-surface px-4 py-4 shadow-lg">
                     <div className="flex items-start justify-between gap-2">
-                      <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-text-faint">
+                      <p className="text-xs text-text-faint">
                         Inspector
                       </p>
                       <button
@@ -336,26 +337,26 @@ export function MindMap() {
                           setSelectedEdgeKey(null)
                         }}
                         aria-label="Close inspector"
-                        className="text-[13px] text-text-muted hover:text-text"
+                        className="text-sm text-text-muted hover:text-text"
                       >
                         ✕
                       </button>
                     </div>
                     {selected !== null ? (
                       <div className="mt-2">
-                        <p className="font-display text-[17px] leading-snug text-text">
+                        <p className="font-display text-xl leading-snug text-text">
                           {selected.label}
                         </p>
-                        <p className="mt-1 font-mono text-[11px] text-text-muted">
+                        <p className="mt-1 font-mono text-xs text-text-muted">
                           {selected.node_type}
                           {isYouTubeSource(selected.source) ? ' · ▶ YouTube source' : null}
                         </p>
                         {selected.source ? (
-                          <p className="mt-1 truncate font-mono text-[11px] text-text-faint" title={selected.source}>
-                            {selected.source}
+                          <p className="mt-1 truncate text-xs text-text-faint" >
+                            {sourceName(selected.source)}
                           </p>
                         ) : null}
-                        <p className="mt-2 text-[13px] text-text-muted">
+                        <p className="mt-2 text-sm text-text-muted">
                           {incidentEdges.length} relationship{incidentEdges.length === 1 ? '' : 's'}
                           {sameSource.length > 0 ? ` · ${sameSource.length} from the same source` : null}
                         </p>
@@ -387,13 +388,13 @@ export function MindMap() {
                           )}
                         </div>
                         {expandError ? (
-                          <p role="alert" className="mt-2 text-[13px] text-danger">
+                          <p role="alert" className="mt-2 text-sm text-danger">
                             {expandError}
                           </p>
                         ) : null}
                         {relatedIds.length > 0 ? (
                           <div className="mt-4">
-                            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-text-faint">
+                            <p className="text-xs text-text-faint">
                               Related
                             </p>
                             <ul className="mt-1.5 space-y-1">
@@ -405,7 +406,7 @@ export function MindMap() {
                                     <button
                                       type="button"
                                       onClick={() => focusNode(id, true)}
-                                      className="w-full truncate text-left text-[13px] text-text-muted hover:text-text"
+                                      className="w-full truncate text-left text-sm text-text-muted hover:text-text"
                                     >
                                       {node.label}
                                     </button>
@@ -417,7 +418,7 @@ export function MindMap() {
                         ) : null}
                         {sameSource.length > 0 ? (
                           <div className="mt-4">
-                            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-text-faint">
+                            <p className="text-xs text-text-faint">
                               Same source
                             </p>
                             <ul className="mt-1.5 space-y-1">
@@ -426,7 +427,7 @@ export function MindMap() {
                                   <button
                                     type="button"
                                     onClick={() => focusNode(node.id, true)}
-                                    className="w-full truncate text-left text-[13px] text-text-muted hover:text-text"
+                                    className="w-full truncate text-left text-sm text-text-muted hover:text-text"
                                   >
                                     {node.label}
                                   </button>
@@ -438,13 +439,13 @@ export function MindMap() {
                       </div>
                     ) : selectedEdge !== null ? (
                       <div className="mt-2">
-                        <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-text-faint">
+                        <p className="text-xs text-text-faint">
                           Relationship
                         </p>
-                        <p className="mt-1 font-display text-[17px] text-text">
+                        <p className="mt-1 font-display text-xl text-text">
                           {selectedEdge.edge_type}
                         </p>
-                        <p className="mt-1 text-[13px] text-text-muted">
+                        <p className="mt-1 text-sm text-text-muted">
                           {nodes.get(selectedEdge.source_id)?.label ?? selectedEdge.source_id}
                           {' → '}
                           {nodes.get(selectedEdge.target_id)?.label ?? selectedEdge.target_id}
@@ -455,7 +456,7 @@ export function MindMap() {
                 ) : null}
               </div>
               {nodes.size > 0 ? (
-                <p className="font-mono text-[11px] text-text-faint">
+                <p className="text-xs text-text-faint">
                   {nodes.size} nodes · {edges.size} relationships loaded
                   {expansions.size > 0 ? ` · ${expansions.size} expanded` : null}
                 </p>

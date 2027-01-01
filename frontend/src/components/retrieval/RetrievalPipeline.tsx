@@ -2,6 +2,7 @@ import { useState } from 'react'
 
 import { NotAvailable, StatusBadge } from '../common/Card'
 import type { RetrievalConfig, SearchHit } from '../../lib/types'
+import { sourceName } from '../../lib/source'
 import { navigate } from '../../lib/router'
 
 /**
@@ -25,7 +26,7 @@ export function RetrievalPipeline({
 }) {
   if (config === null) {
     return (
-      <p className="px-5 py-4 text-[13px]">
+      <p className="px-5 py-4 text-sm">
         <NotAvailable />
       </p>
     )
@@ -39,13 +40,13 @@ export function RetrievalPipeline({
 
   return (
     <div className="px-5 py-4">
-      <p className="mb-3 text-[13px] font-medium text-text-muted">
+      <p className="mb-3 text-sm font-medium text-text-muted">
         User query
       </p>
       <StageRow stage={config.stages.find((s) => s.id === 'query_processing')!} />
 
       <div className="ml-3 border-l border-border pl-4">
-        <p className="py-2 text-[13px] font-medium text-text-muted">
+        <p className="py-2 text-sm font-medium text-text-muted">
           Retrieval legs
         </p>
         <ul className="space-y-1.5">
@@ -58,7 +59,7 @@ export function RetrievalPipeline({
       </div>
 
       <div className="ml-3 border-l border-border pl-4">
-        <p className="py-2 text-[13px] font-medium text-text-muted">
+        <p className="py-2 text-sm font-medium text-text-muted">
           {detail ? 'Fusion, gating and generation' : 'Fusion and generation'}
         </p>
         <ul className="space-y-1.5">
@@ -70,7 +71,7 @@ export function RetrievalPipeline({
         </ul>
       </div>
 
-      <p className="mt-4 font-mono text-[11px] text-text-faint">
+      <p className="mt-4 text-xs text-text-faint">
         RRF k = {config.rrf_k} · abstention min cosine = {config.min_cosine} · QA timeout ={' '}
         {config.qa_timeout_seconds}s
       </p>
@@ -101,19 +102,19 @@ function StageRow({
       <span className="flex min-w-0 items-center gap-2">
         <span
           aria-hidden="true"
-          className={`text-[10px] ${stage.active ? 'text-accent' : 'text-text-faint'}`}
+          className={`text-xs ${stage.active ? 'text-accent' : 'text-text-faint'}`}
         >
           {stage.active ? '◆' : '◇'}
         </span>
         <span
-          className={`truncate text-[13px] ${stage.active ? 'text-text' : 'text-text-faint line-through decoration-border-strong'}`}
+          className={`truncate text-sm ${stage.active ? 'text-text' : 'text-text-faint line-through decoration-border-strong'}`}
         >
           {stage.label}
         </span>
       </span>
       <span className="flex shrink-0 items-center gap-2">
         {stage.detail ? (
-          <span className="hidden font-mono text-[11px] text-text-faint sm:inline">
+          <span className="hidden text-xs text-text-faint sm:inline">
             {stage.detail}
           </span>
         ) : null}
@@ -167,7 +168,7 @@ export function ScoreValue({
 }) {
   return (
     <div title={hint}>
-      <p className="text-[13px] font-medium text-text-muted">{label}</p>
+      <p className="text-sm font-medium text-text-muted">{label}</p>
       <p className="mt-0.5 font-mono text-xs text-text">
         {value === null || value === undefined ? (
           <span className="text-text-faint italic">Not available</span>
@@ -196,7 +197,7 @@ export function HitCard({
     <article className="rounded-card border border-border bg-surface">
       <div className="flex items-start gap-3 px-4 py-3">
         {citationNumber !== undefined ? (
-          <span className="mt-0.5 shrink-0 font-mono text-[11px] text-text-faint">
+          <span className="mt-0.5 shrink-0 text-xs text-text-faint">
             {String(citationNumber).padStart(2, '0')}
           </span>
         ) : null}
@@ -207,15 +208,15 @@ export function HitCard({
             aria-expanded={open}
             className="w-full text-left"
           >
-            <p className="truncate text-[13px] font-medium text-text">{hit.source}</p>
-            <p className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 font-mono text-[11px] text-text-faint">
-              {hit.source_type ? <span className="uppercase">{hit.source_type}</span> : null}
+            <p className="truncate text-sm font-medium text-text">{sourceName(hit.source)}</p>
+            <p className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-text-faint">
+              {hit.source_type ? <span className="">{hit.source_type}</span> : null}
               <span>chunk {hit.chunk_index}</span>
               {heading ? <span className="truncate">§ {heading}</span> : null}
             </p>
           </button>
 
-          <p className={`mt-2 text-[13px] leading-relaxed text-text-muted ${open ? '' : 'line-clamp-3'}`}>
+          <p className={`mt-2 text-sm leading-relaxed text-text-muted ${open ? '' : 'line-clamp-3'}`}>
             {hit.text}
           </p>
 
@@ -237,14 +238,14 @@ export function HitCard({
               type="button"
               onClick={() => setOpen((value) => !value)}
               aria-expanded={open}
-              className="text-[11px] font-medium text-accent transition-colors hover:text-accent-soft"
+              className="text-xs font-medium text-accent transition-colors hover:text-accent-soft"
             >
               {open ? 'Hide chunk' : 'Show full chunk'}
             </button>
             <button
               type="button"
               onClick={() => navigate('/search')}
-              className="text-[11px] font-medium text-text-muted transition-colors hover:text-text"
+              className="text-xs font-medium text-text-muted transition-colors hover:text-text"
             >
               Open source →
             </button>

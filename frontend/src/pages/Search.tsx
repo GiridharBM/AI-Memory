@@ -65,7 +65,7 @@ export function Search() {
             className="w-full bg-transparent px-3 py-2.5 text-sm text-text placeholder:text-text-faint focus:outline-none"
           />
           <div className="flex flex-wrap items-end gap-3 border-t border-border px-2 pt-2.5 pb-1">
-            <label className="flex flex-col gap-1 text-[11px] text-text-faint">
+            <label className="flex flex-col gap-1 text-xs text-text-faint">
               Top-K
               <input
                 type="number"
@@ -76,7 +76,7 @@ export function Search() {
                 className="w-16 rounded-md border border-border bg-elevated px-2 py-1 font-mono text-xs text-text focus:outline-none"
               />
             </label>
-            <label className="flex flex-col gap-1 text-[11px] text-text-faint">
+            <label className="flex flex-col gap-1 text-xs text-text-faint">
               Type
               <select
                 value={sourceType}
@@ -94,7 +94,7 @@ export function Search() {
             <button
               type="submit"
               disabled={pending || query.trim().length === 0}
-              className="ml-auto shrink-0 rounded-md bg-accent px-4 py-1.5 text-[13px] font-medium text-on-accent transition-colors hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-40"
+              className="ml-auto shrink-0 rounded-md bg-accent px-4 py-1.5 text-sm font-medium text-on-accent transition-colors hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-40"
             >
               {pending ? 'Searching…' : 'Search'}
             </button>
@@ -104,7 +104,7 @@ export function Search() {
 
       {error ? (
         <Card className="border-danger/30">
-          <p role="alert" className="px-5 py-4 text-[13px] text-danger">
+          <p role="alert" className="px-5 py-4 text-sm text-danger">
             {error}
           </p>
         </Card>

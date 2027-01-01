@@ -43,12 +43,13 @@ export function Ask() {
   return (
     <>
       <PageHeader
-        title="Ask PAM"
-        subtitle="Ask questions about the knowledge you've given PAM."
+        large={answer === null && !pending}
+        title="What did you want to know?"
+        subtitle="PAM looks through your own files, answers, and shows you the page."
       />
 
       <form onSubmit={submit} className="mb-6">
-        <Card className="p-2 focus-within:border-accent/50">
+        <Card className="p-3 ring-2 ring-border focus-within:ring-accent">
           <label htmlFor="ask-input" className="sr-only">
             Ask a question about your knowledge
           </label>
@@ -61,18 +62,18 @@ export function Ask() {
               if (event.key === 'Enter' && !event.shiftKey) submit(event)
             }}
             placeholder="Ask something about your memory…"
-            className="w-full resize-none bg-transparent px-3 py-2.5 text-sm text-text placeholder:text-text-faint focus:outline-none"
+            className="w-full resize-none bg-transparent px-3 py-2.5 text-lg text-text placeholder:text-text-faint focus:outline-none"
           />
           <div className="flex items-center justify-between gap-3 px-2 pb-1">
-            <p className="text-[11px] text-text-faint">
-              Answered from retrieved memory. PAM abstains when evidence is insufficient.
+            <p className="text-xs text-text-faint">
+              Answered from retrieved memory. If your files do not cover it, PAM should say so.
             </p>
             <button
               type="submit"
               disabled={pending || question.trim().length === 0}
-              className="shrink-0 rounded-md bg-accent px-4 py-1.5 text-[13px] font-medium text-on-accent transition-colors hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-40"
+              className="shrink-0 min-h-11 rounded-xl bg-accent px-6 text-sm font-medium text-on-accent transition-colors hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-40"
             >
-              {pending ? 'Thinking…' : 'Ask →'}
+              {pending ? 'Thinking…' : 'Ask'}
             </button>
           </div>
         </Card>
@@ -80,7 +81,7 @@ export function Ask() {
 
       {answer === null && !pending && !error ? (
         <div className="mb-8">
-          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-text-faint">
+          <p className="mb-2 text-xs font-semibold text-text-faint">
             Suggested
           </p>
           <div className="flex flex-wrap gap-2">
@@ -89,7 +90,7 @@ export function Ask() {
                 key={suggestion}
                 type="button"
                 onClick={() => setQuestion(suggestion)}
-                className="rounded-md border border-border bg-surface px-3 py-1.5 text-xs text-text-muted transition-colors hover:border-accent hover:text-accent-soft"
+                className="min-h-11 rounded-xl border border-border-strong bg-surface px-4 text-xs text-text-muted transition-colors hover:border-accent hover:text-accent-soft"
               >
                 {suggestion}
               </button>
@@ -127,10 +128,10 @@ export function Ask() {
       {answer ? (
         <div className="space-y-6">
           <section>
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-text-faint">
+            <p className="mb-2 text-xs font-semibold text-text-faint">
               You
             </p>
-            <p className="text-sm text-text">{answer.question}</p>
+            <p className="font-display text-2xl font-bold text-text">{answer.question}</p>
           </section>
 
           <Card>
@@ -152,21 +153,21 @@ export function Ask() {
               }
             />
             <div className="px-5 py-4">
-              <p className="text-sm leading-relaxed whitespace-pre-wrap text-text">
+              <p className="text-sm max-w-[68ch] font-display text-xl leading-relaxed whitespace-pre-wrap text-text">
                 {answer.answer}
               </p>
               {answer.abstention_reason ? (
-                <p className="mt-3 border-t border-border pt-3 font-mono text-[11px] text-text-faint">
+                <p className="mt-3 border-t border-border pt-3 text-xs text-text-faint">
                   Gate reason: {answer.abstention_reason}
                 </p>
               ) : null}
               {answer.latency_seconds !== null ? (
-                <p className="mt-2 font-mono text-[11px] text-text-faint">
+                <p className="mt-2 text-xs text-text-faint">
                   Generated in {answer.latency_seconds.toFixed(2)}s
                 </p>
               ) : null}
               {answer.invalid_citations.length > 0 ? (
-                <p className="mt-2 font-mono text-[11px] text-warning">
+                <p className="mt-2 font-mono text-xs text-warning">
                   Cited source numbers outside the retrieved context:{' '}
                   {answer.invalid_citations.join(', ')}
                 </p>
@@ -176,12 +177,12 @@ export function Ask() {
 
           {answer.origin === 'retrieval' ? (
             <section>
-              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-text-faint">
+              <p className="mb-2 text-xs font-semibold text-text-faint">
                 Sources
               </p>
               {answer.sources.length === 0 ? (
                 <Card>
-                  <p className="px-5 py-6 text-[13px]">
+                  <p className="px-5 py-6 text-sm">
                     <NotAvailable />
                   </p>
                 </Card>
@@ -207,7 +208,7 @@ export function Ask() {
               aria-expanded={showRetrieval}
               className="flex w-full items-center justify-between gap-3 px-5 py-3.5 text-left"
             >
-              <span className="text-[13px] font-medium text-text">
+              <span className="text-sm font-medium text-text">
                 View retrieval details
               </span>
               <span aria-hidden="true" className="text-text-faint">
@@ -217,13 +218,13 @@ export function Ask() {
             {showRetrieval ? (
               <div className="animate-[fade-in_160ms_ease-out] border-t border-border">
                 {retrieval.error ? (
-                  <p className="px-5 py-4 text-[13px]">
+                  <p className="px-5 py-4 text-sm">
                     <NotAvailable />
                   </p>
                 ) : retrieval.data?.available ? (
                   <RetrievalPipeline config={retrieval.data} detail />
                 ) : (
-                  <p className="px-5 py-4 text-[13px]">
+                  <p className="px-5 py-4 text-sm">
                     <NotAvailable />
                   </p>
                 )}
